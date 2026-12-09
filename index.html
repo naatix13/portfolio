@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lacin Ada — Portfolio</title>
+<meta name="description" content="Lacin Ada, étudiant ingénieur à l'ESAIP : projets web, applications, CV. Recherche un stage de 2 mois à l'étranger.">
+<meta name="theme-color" content="#c2185b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c2185b'/%3E%3Ctext x='32' y='42' font-family='Consolas,monospace' font-size='26' font-weight='700' fill='%23fff' text-anchor='middle'%3Ela/%3C/text%3E%3C/svg%3E">
+<!-- Aperçu de partage (LinkedIn, WhatsApp…). À REMPLACER une fois en ligne : mettre l'adresse complète, ex. https://lacin-ada.netlify.app/og.png -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lacin Ada — Élève ingénieur · ESAIP">
+<meta property="og:description" content="Étudiant en 3e année d'école d'ingénieur, à la recherche d'un stage de 2 mois à l'étranger. Projets, compétences et CV.">
+<meta property="og:image" content="og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+  :root { --bg:radial-gradient(1200px 600px at 15% -10%, #fffdf8 0%, transparent 60%), radial-gradient(900px 500px at 100% 40%, #ece6dc 0%, transparent 70%), #f3efe7; --card:#fffdf9; --line:#e4ddd0; --txt:#1a1030; --mut:#544d6b; --acc:#c2185b; --acc2:#7a5600; --acc3:#2bb6ff;
+    --shadow:0 1px 1px rgba(70,50,20,.05), 0 2px 4px rgba(70,50,20,.06), 0 10px 24px -8px rgba(70,50,20,.16), inset 0 1px 0 #fff;
+    --shadow-up:0 2px 4px rgba(70,50,20,.06), 0 18px 40px -12px rgba(70,50,20,.25), inset 0 1px 0 #fff; --mono:"JetBrains Mono", ui-monospace, Consolas, monospace; --head:"Space Grotesk", system-ui, sans-serif; }
+  * { box-sizing:border-box; margin:0; }
+  html { scroll-behavior:smooth; scroll-padding-top:70px; }
+  body { font:17px/1.65 "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); background-attachment:fixed; color:var(--txt); }
+  a { color:inherit; }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 24px; }
+  .mono { font:500 13px var(--mono); color:var(--acc); letter-spacing:.03em; }
+
+  /* Barre de navigation fixe */
+  nav { position:sticky; top:0; z-index:9; background:rgba(243,239,231,.85); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); box-shadow:0 6px 20px -12px rgba(70,50,20,.25); }
+  nav .wrap { display:flex; justify-content:space-between; align-items:center; height:60px; }
+  .logo { display:flex; align-items:center; gap:10px; text-decoration:none; font-weight:700; }
+  .logo span:first-child { font:700 13px var(--mono); background:var(--acc); color:#fff; padding:4px 6px; border-radius:6px; box-shadow:0 3px 8px -2px rgba(194,24,91,.5); }
+  nav .links a { text-decoration:none; color:var(--mut); margin-left:22px; font-size:15px; }
+  nav .links a:hover, nav .links a:focus-visible { color:var(--txt); }
+  nav .links a.on { color:var(--acc); font-weight:700; }
+  .progress { position:absolute; left:0; bottom:-1px; height:3px; width:100%; transform-origin:0 50%; transform:scaleX(0); background:linear-gradient(90deg,#ff5a8a,#ff8a3d); }
+
+
+  /* Mes cours, façon boîte de réception Gmail */
+  .gm { --gblue:#0b57d0; background:#fff; border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow); overflow:hidden; color:#1f1f1f; }
+  .gm-top { display:flex; align-items:center; gap:16px; padding:14px 16px; background:#f6f8fc; }
+  .gm-search { flex:1; display:flex; align-items:center; gap:10px; background:#e9eef6; border-radius:28px; padding:10px 18px; transition:background .2s, box-shadow .2s; }
+  .gm-search:focus-within { background:#fff; box-shadow:0 1px 3px rgba(60,64,67,.3); }
+  .gm-search svg { width:20px; height:20px; fill:#444746; flex:none; }
+  .gm-search input { flex:1; border:0; background:none; font:16px "DM Sans", sans-serif; outline:none; color:#1f1f1f; min-width:0; }
+  .gm-count { font-size:13px; color:#444746; white-space:nowrap; }
+  .gm-tabs { display:flex; border-bottom:1px solid #e3e3e3; overflow-x:auto; scrollbar-width:none; }
+  .gm-tab { flex:1 0 auto; display:flex; align-items:center; gap:8px; padding:16px 10px 13px; white-space:nowrap; border:0; border-bottom:3px solid transparent; background:none; font:500 14px "DM Sans", sans-serif; color:#444746; cursor:pointer; text-align:left; }
+  .gm-tab:hover { background:#f2f2f2; }
+  .gm-tab[aria-selected="true"] { color:var(--c); border-bottom-color:var(--c); }
+  .gm-tab i { width:10px; height:10px; border-radius:50%; background:var(--c); flex:none; }
+  .gm-list { list-style:none; padding:0; margin:0; max-height:560px; overflow-y:auto; }
+  .gm-line { display:grid; grid-template-columns:28px 32px 190px 1fr auto; align-items:center; gap:10px; padding:9px 18px; border-bottom:1px solid #f1f3f4; background:#f2f6fc; cursor:pointer; font-size:14px; }
+  .gm-row.unread .gm-line { background:#fff; }
+  .gm-line:hover { box-shadow:inset 1px 0 0 #dadce0, inset -1px 0 0 #dadce0, 0 1px 2px 0 rgba(60,64,67,.3), 0 1px 3px 1px rgba(60,64,67,.15); position:relative; z-index:1; }
+  .gm-line:focus-visible { outline:2px solid var(--gblue); outline-offset:-2px; }
+  .gm-star { border:0; background:none; cursor:pointer; padding:0; font-size:19px; line-height:1; color:#c4c7c5; }
+  .gm-star[aria-pressed="true"] { color:#f4b400; }
+  .gm-av { width:30px; height:30px; border-radius:50%; display:grid; place-items:center; color:#fff; font:700 13px "DM Sans", sans-serif; }
+  .gm-from, .gm-sub { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .gm-row.unread .gm-from, .gm-row.unread .gm-sub b, .gm-row.unread .gm-date { font-weight:700; color:#1f1f1f; }
+  .gm-sub b { font-weight:500; }
+  .gm-snip { color:#5f6368; }
+  .gm-date { font-size:12px; color:#5f6368; white-space:nowrap; }
+  .gm-new { display:inline-block; margin-right:8px; padding:1px 7px; border-radius:4px; background:#e8f0fe; color:var(--gblue); font-size:11px; font-weight:700; }
+  .gm-body { display:none; padding:6px 18px 18px 98px; background:#fff; border-bottom:1px solid #f1f3f4; color:#3c4043; font-size:15px; }
+  .gm-row.open .gm-body { display:block; }
+  .gm-row.open .gm-snip { display:none; }
+  .gm-body .gm-tags { margin-top:10px; display:flex; gap:6px; flex-wrap:wrap; }
+  .gm-body .gm-tags span { font-size:12px; padding:2px 10px; border-radius:12px; background:#e9eef6; color:#444746; }
+  .gm-tab.future { color:#9aa0a6; } .gm-tab.future i { background:#c4c7c5; }
+  .gm-row.future .gm-line { background:#f8f9fa; }
+  .gm-row.future .gm-from, .gm-row.future .gm-sub b, .gm-row.future .gm-snip, .gm-row.future .gm-date, .gm-row.future .gm-body { color:#9aa0a6; }
+  .gm-row.future .gm-av { filter:grayscale(1); opacity:.55; }
+  .gm-empty { padding:40px; text-align:center; color:#5f6368; }
+  @media (max-width:700px) { .gm-line { grid-template-columns:24px 30px 1fr auto; } .gm-from { display:none; } .gm-body { padding-left:18px; } .gm-count { display:none; } }
+
+  /* Fond animé « réseau » derrière l'accueil */
+  #net { position:absolute; left:0; top:0; width:100%; height:760px; pointer-events:none; z-index:0;
+    -webkit-mask-image:linear-gradient(#000 55%, transparent); mask-image:linear-gradient(#000 55%, transparent); }
+  main { position:relative; z-index:1; }
+
+  /* Apparition au défilement (classe ajoutée par le script, donc tout reste visible sans JavaScript) */
+  .reveal { opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in { opacity:1; transform:none; }
+  @media (prefers-reduced-motion:reduce) { .reveal { opacity:1; transform:none; transition:none; } html { scroll-behavior:auto; } }
+  @media (max-width:700px) { nav .links a:not(:last-of-type) { display:none; } }
+  .lang { margin-left:22px; padding:6px 12px; border-radius:20px; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow); font:700 13px var(--mono); color:var(--acc); cursor:pointer; transition:transform .2s; }
+  .lang:hover { transform:translateY(-1px); }
+
+  /* Accueil en deux colonnes */
+  header { display:grid; grid-template-columns:1.2fr 1fr; gap:40px; align-items:center; padding:90px 0 80px; }
+  @media (max-width:820px) { header { grid-template-columns:1fr; } }
+  h1, h2, h3, .logo { font-family:var(--head); }
+  h1 { font-size:clamp(48px, 8vw, 84px); line-height:1; margin:16px 0 22px; letter-spacing:-.02em; }
+  h1 em { display:block; font-family:"Instrument Serif", Georgia, serif; font-style:italic; letter-spacing:0; font-weight:400; }
+  h1 i { color:var(--acc); font-style:normal; }
+  header p { color:var(--mut); font-size:19px; max-width:520px; }
+  header p strong { color:var(--txt); }
+  .btn { display:inline-block; margin:28px 10px 0 0; padding:13px 24px; border-radius:10px; background:linear-gradient(135deg,#ff5a8a,#ff8a3d); color:#1a0a14; font:700 16px var(--head); text-decoration:none; border:0; cursor:pointer; box-shadow:0 2px 0 rgba(255,255,255,.4) inset, 0 8px 20px -6px rgba(255,90,100,.55); transition:transform .2s, box-shadow .2s; }
+  .btn:hover { transform:translateY(-2px); }
+  .btn.ghost { background:var(--card); color:var(--txt); border:1px solid var(--line); box-shadow:var(--shadow); }
+  /* Boutons de contact : seul le logo est visible, le libellé se déroule au survol */
+  .btn.social { display:inline-flex; align-items:center; padding:13px 15px; background:var(--card); color:var(--txt); border:1px solid var(--line); box-shadow:var(--shadow); }
+  .btn.social svg { width:22px; height:22px; flex:none; }
+  .btn.social .lbl { max-width:0; opacity:0; overflow:hidden; white-space:nowrap; transition:max-width .4s ease, opacity .3s ease, margin .4s ease; }
+  .btn.social:hover .lbl, .btn.social:focus-visible .lbl, .btn.social.open .lbl { max-width:220px; opacity:1; margin-left:10px; }
+  @media (hover:none) { .btn.social .lbl { max-width:220px; opacity:1; margin-left:10px; } }
+  .ic-li { fill:#0a66c2; } .ic-gh { fill:#1a1030; } .ic-ph { fill:var(--acc); }
+  .term { background:#0e0b16; border:1px solid var(--line); border-radius:14px; overflow:hidden; font:14px/1.8 var(--mono); box-shadow:0 4px 8px rgba(26,16,48,.1), 0 30px 60px -20px rgba(26,16,48,.45); }
+  .term .top { display:flex; gap:6px; padding:12px 14px; border-bottom:1px solid #2a2340; }
+  .term .top b { width:11px; height:11px; border-radius:50%; background:#2f2747; }
+  .term .top { align-items:center; }
+  .term .top span { margin-left:auto; margin-right:auto; font-size:12px; color:#6f6888; transform:translateX(-20px); }
+  .t-body { padding:14px 20px 16px; color:#c9d1cf; max-height:340px; overflow-y:auto; cursor:text; scrollbar-width:thin; scrollbar-color:#2f2747 transparent; }
+  .term pre { color:#c9d1cf; white-space:pre-wrap; font:inherit; }
+  .t-pr { color:#3ddcff; } .t-dim { color:#6f6888; } .t-err { color:#ff7a8a; }
+  .t-out a { color:#ffd60a; text-decoration:none; border-bottom:1px dashed rgba(255,214,10,.5); }
+  .t-out a:hover { border-bottom-style:solid; }
+  .t-out .t-cmd { color:#ffd60a; display:inline-block; min-width:110px; }
+  .t-out > div { margin-top:2px; } .t-out > .t-echo { margin-top:10px; }
+  .t-in { display:flex; gap:8px; margin-top:10px; }
+  .t-in input { flex:1; min-width:0; background:none; border:0; outline:none; font:inherit; color:#fff; caret-color:#ffd60a; padding:0; }
+  .term .k { color:#3ddcff; } .term .s { color:#ffd60a; }
+
+  section { padding:70px 0; border-top:1px solid var(--line); }
+  h2 { font-size:clamp(30px, 4vw, 40px); letter-spacing:-.01em; margin:8px 0 34px; }
+
+  /* Projets */
+  .grid { display:grid; gap:22px; grid-template-columns:repeat(auto-fit, minmax(270px, 1fr)); }
+  .card, .skill { --txt:#1a1030; --mut:#544d6b; --acc:#c2185b; --acc2:#7a5600; --line:#e7e2f5; color:var(--txt); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; display:flex; flex-direction:column; box-shadow:var(--shadow); transition:transform .25s, box-shadow .25s; }
+  .card:hover, .skill:hover { transform:translateY(-4px); box-shadow:var(--shadow-up); }
+  .card .vis { height:140px; display:grid; place-items:center; border-bottom:1px solid var(--line); box-shadow:inset 0 -12px 24px -16px rgba(0,0,0,.35); }
+  .vis svg { width:120px; height:100px; overflow:visible; filter:drop-shadow(0 6px 8px rgba(0,0,0,.2)); }
+  .vis-resto { background:radial-gradient(rgba(255,255,255,.28) 1.5px, transparent 1.6px) 0 0/16px 16px, linear-gradient(135deg,#ff7a2f,#ff3d6e); }
+  .vis-budget { background:repeating-linear-gradient(45deg, rgba(255,255,255,.13) 0 8px, transparent 8px 16px), linear-gradient(135deg,#12c97a,#0fb5c9); }
+  .vis-qr { background:linear-gradient(rgba(255,255,255,.14) 1px, transparent 1px) 0 0/14px 14px, linear-gradient(90deg, rgba(255,255,255,.14) 1px, transparent 1px) 0 0/14px 14px, linear-gradient(135deg,#5b3cff,#2bb6ff); }
+  /* Animations des icônes */
+  .vis-maco { background:repeating-linear-gradient(0deg, rgba(255,255,255,.16) 0 2px, transparent 2px 18px), linear-gradient(135deg,#ffb300,#ff5a1f); }
+  .brick { animation:brick 2.4s cubic-bezier(.3,0,.5,1) infinite; }
+  @keyframes brick { 0% { transform:translateY(-40px); opacity:0; } 25% { opacity:1; } 45% { transform:translateY(0); } 52% { transform:translateY(-4px); } 58%, 85% { transform:translateY(0); opacity:1; } 100% { transform:translateY(0); opacity:0; } }
+  .steam { animation:steam 2.4s ease-in-out infinite; }
+  .steam.d2 { animation-delay:.8s; } .steam.d3 { animation-delay:1.6s; }
+  @keyframes steam { 0% { transform:translateY(8px); opacity:0; } 40% { opacity:1; } 100% { transform:translateY(-14px); opacity:0; } }
+  .coin { animation:drop 2.2s cubic-bezier(.5,0,.8,.4) infinite; }
+  @keyframes drop { 0% { transform:translateY(-34px); opacity:0; } 20% { opacity:1; } 70% { transform:translateY(28px); opacity:1; } 100% { transform:translateY(28px); opacity:0; } }
+  .scan { animation:scan 2s ease-in-out infinite alternate; }
+  @keyframes scan { from { transform:translateY(0); } to { transform:translateY(70px); } }
+  .card:hover .vis svg { transform:scale(1.08); transition:transform .3s; }
+  /* Capture du vrai projet : remplace l'icône au survol (ou quand on ouvre les détails sur mobile) */
+  .vis { position:relative; }
+  .shot { position:absolute; inset:0; z-index:1; width:100%; height:100%; object-fit:cover; object-position:top; opacity:0; transform:scale(1.04); transition:opacity .35s ease, transform .5s ease; }
+  .card:hover .shot, .card:focus-within .shot { opacity:1; transform:none; }
+  @media (hover:none) { .card:has(details[open]) .shot { opacity:1; transform:none; } }
+  @media (prefers-reduced-motion:reduce) { .vis *, .ico * { animation:none !important; } }
+  .card .body { padding:20px 22px 22px; display:flex; flex-direction:column; flex:1; }
+  .card h3 { font-size:21px; margin:6px 0 8px; }
+  .card p { color:var(--mut); flex:1; }
+  details { margin-top:16px; font-size:15px; }
+  summary { list-style:none; cursor:pointer; font:500 13px var(--mono); color:var(--acc); }
+  details ul { color:var(--mut); padding-left:18px; margin:10px 0; }
+
+  /* Compétences */
+  .skills { display:grid; gap:22px; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); }
+  .skill { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:24px; box-shadow:var(--shadow); transition:transform .25s, box-shadow .25s; }
+  .skill h3 { font-size:19px; margin-bottom:8px; }
+  .ico { width:56px; height:56px; border-radius:14px; display:grid; place-items:center; margin-bottom:16px; box-shadow:inset 0 1px 0 rgba(255,255,255,.35), 0 6px 14px -4px rgba(40,20,60,.35); }
+  .ico svg { width:32px; height:32px; overflow:visible; }
+  .ico-web { background:linear-gradient(135deg,#ff7a2f,#ff3d6e); }
+  .ico-mob { background:linear-gradient(135deg,#12c97a,#0fb5c9); }
+  .ico-ia { background:linear-gradient(135deg,#b23cff,#ff3d9a); }
+  .ico-cyb { background:linear-gradient(135deg,#5b3cff,#2bb6ff); }
+  .ico-prog { background:linear-gradient(135deg,#ffb300,#ff5a1f); }
+  .prompt { animation:brr 1s ease-in-out infinite alternate; }
+  .spark { transform-origin:16px 16px; transform-box:view-box; animation:spark 2s ease-in-out infinite; }
+  .spark2 { transform-origin:26px 6px; transform-box:view-box; animation:spark 2s ease-in-out infinite 1s; }
+  @keyframes spark { 0%, 100% { transform:scale(.75) rotate(0); } 50% { transform:scale(1.1) rotate(45deg); } }
+  .check { stroke-dasharray:16; animation:check 2.4s ease-in-out infinite; }
+  @keyframes check { 0% { stroke-dashoffset:16; } 40%, 80% { stroke-dashoffset:0; } 100% { stroke-dashoffset:16; } }
+  .br-l { animation:brl 1.6s ease-in-out infinite alternate; } .br-r { animation:brr 1.6s ease-in-out infinite alternate; }
+  @keyframes brl { to { transform:translateX(-3px); } } @keyframes brr { to { transform:translateX(3px); } }
+  .blink { animation:blink 1s steps(1) infinite; } @keyframes blink { 50% { opacity:0; } }
+  .dl { animation:dl 1.4s ease-in infinite; } @keyframes dl { 0% { transform:translateY(-8px); opacity:0; } 30% { opacity:1; } 80%, 100% { transform:translateY(4px); opacity:0; } }
+  .skill p { color:var(--mut); }
+  .chips { margin-top:16px; display:flex; flex-wrap:wrap; gap:6px; }
+  .chips span { font:12px var(--mono); padding:4px 9px; border-radius:6px; background:#fff3c4; color:var(--acc2); }
+
+  /* Parcours */
+  .split { display:grid; grid-template-columns:1fr 1.6fr; gap:40px; }
+  @media (max-width:820px) { .split { grid-template-columns:1fr; } }
+  .split h2 { margin-bottom:12px; }
+  .split .side { color:var(--mut); }
+  .tl { list-style:none; padding:0; border-left:1px solid var(--line); }
+  .tl li { position:relative; padding:0 0 30px 26px; }
+  .tl li::before { content:""; position:absolute; left:-5px; top:6px; width:9px; height:9px; border-radius:50%; background:var(--acc3); box-shadow:0 0 10px var(--acc3); }
+  .tl h3 { font-size:18px; margin:2px 0 4px; }
+  .tl p { color:var(--mut); }
+
+  #cv p, #contact p { color:var(--mut); max-width:600px; }
+  .bigmail { display:inline-block; margin-top:18px; font:700 clamp(26px, 6vw, 56px)/1.15 var(--head); letter-spacing:-.02em; color:var(--txt); text-decoration:none; overflow-wrap:anywhere;
+    background:linear-gradient(90deg,#ff5a8a,#ff8a3d) 0 100%/0 4px no-repeat; transition:background-size .3s; padding-bottom:4px; }
+  .bigmail:hover, .bigmail:focus-visible { background-size:100% 4px; }
+  footer { padding:40px 0; color:var(--mut); font-size:14px; border-top:1px solid var(--line); }
+
+  /* Mode sombre : on redéfinit les variables, plus les quelques couleurs écrites en dur */
+  .theme { margin-left:10px; padding:6px 9px; line-height:0; }
+  .theme svg { width:16px; height:16px; fill:var(--acc); }
+  .theme .sun, [data-theme="dark"] .theme .moon { display:none; } [data-theme="dark"] .theme .sun { display:inline; }
+  [data-theme="dark"] { color-scheme:dark; --bg:radial-gradient(1200px 600px at 15% -10%, #241d31 0%, transparent 60%), radial-gradient(900px 500px at 100% 40%, #1c1726 0%, transparent 70%), #13101a;
+    --card:#1e1a27; --line:#342d42; --txt:#eeeaf6; --mut:#aaa3be; --acc:#ff6b9d; --acc2:#ffcf66;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 24px -8px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.05);
+    --shadow-up:0 2px 4px rgba(0,0,0,.3), 0 18px 40px -12px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.06); }
+  [data-theme="dark"] .card, [data-theme="dark"] .skill { --txt:#eeeaf6; --mut:#aaa3be; --acc:#ff6b9d; --acc2:#ffcf66; --line:#342d42; }
+  [data-theme="dark"] nav { background:rgba(19,16,26,.85); box-shadow:0 6px 20px -12px rgba(0,0,0,.8); }
+  [data-theme="dark"] .chips span { background:rgba(255,207,102,.12); }
+  [data-theme="dark"] .ic-gh { fill:var(--txt); }
+  [data-theme="dark"] .gm { --gblue:#a8c7fa; background:#1f1f1f; color:#e3e3e3; }
+  [data-theme="dark"] .gm-top { background:#28272b; }
+  [data-theme="dark"] .gm-search { background:#3a393e; } [data-theme="dark"] .gm-search:focus-within { background:#46454b; }
+  [data-theme="dark"] .gm-search svg { fill:#c4c7c5; } [data-theme="dark"] .gm-search input { color:#e3e3e3; }
+  [data-theme="dark"] .gm-count, [data-theme="dark"] .gm-tab { color:#c4c7c5; }
+  [data-theme="dark"] .gm-tabs { border-color:#3c4043; } [data-theme="dark"] .gm-tab:hover { background:#2c2c2c; }
+  [data-theme="dark"] .gm-tab[aria-selected="true"] { color:color-mix(in srgb, var(--c) 55%, #fff); }
+  [data-theme="dark"] .gm-line { background:#1b1b1b; border-color:#2d2f31; }
+  [data-theme="dark"] .gm-row.unread .gm-line, [data-theme="dark"] .gm-body { background:#262529; }
+  [data-theme="dark"] .gm-row.unread .gm-from, [data-theme="dark"] .gm-row.unread .gm-sub b, [data-theme="dark"] .gm-row.unread .gm-date { color:#fff; }
+  [data-theme="dark"] .gm-snip, [data-theme="dark"] .gm-date, [data-theme="dark"] .gm-empty { color:#9aa0a6; }
+  [data-theme="dark"] .gm-body { color:#c4c7c5; border-color:#2d2f31; }
+  [data-theme="dark"] .gm-body .gm-tags span { background:#3a393e; color:#e3e3e3; }
+  [data-theme="dark"] .gm-new { background:rgba(168,199,250,.15); }
+  [data-theme="dark"] .gm-row.future .gm-line { background:#181818; }
+  [data-theme="dark"] .gm-row.future .gm-from, [data-theme="dark"] .gm-row.future .gm-sub b, [data-theme="dark"] .gm-row.future .gm-snip, [data-theme="dark"] .gm-row.future .gm-date, [data-theme="dark"] .gm-row.future .gm-body, [data-theme="dark"] .gm-tab.future { color:#7d8186; }
+</style>
+<script>/* thème appliqué avant l'affichage, pour éviter un flash blanc */ try { document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch {}</script>
+</head>
+<body>
+<nav aria-label="Navigation principale"><div class="wrap">
+  <a class="logo" href="#accueil"><span>la/</span><span>Lacin Ada</span></a>
+  <div class="links"><a href="#projets" data-en="Projects">Projets</a><a href="#competences" data-en="Skills">Compétences</a><a href="#cours" data-en="Courses">Cours</a><a href="#parcours" data-en="Background">Parcours</a><a href="#cv" data-en="My CV">Mon CV</a><a href="#contact">Contact</a><button class="lang theme" id="theme" type="button"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M11 1h2v4h-2zM11 19h2v4h-2zM1 11h4v2H1zM19 11h4v2h-4zM4.2 5.6l1.4-1.4 2.8 2.8-1.4 1.4zM15.6 17l1.4-1.4 2.8 2.8-1.4 1.4zM4.2 18.4l2.8-2.8 1.4 1.4-2.8 2.8zM15.6 7l2.8-2.8 1.4 1.4L17 8.4z"/></svg></button><button class="lang" id="lang" type="button">EN</button></div>
+</div><div class="progress" aria-hidden="true"></div></nav>
+<canvas id="net" aria-hidden="true"></canvas>
+
+<main class="wrap">
+  <header id="accueil">
+    <div>
+      <div class="mono" data-en="Engineering student · ESAIP">Élève ingénieur · ESAIP</div>
+      <h1>Lacin <em>Ada<i>.</i></em></h1>
+      <p data-en="Third-year engineering student at ESAIP, Aix-en-Provence, France. I am looking for a &lt;strong&gt;2-month internship abroad&lt;/strong&gt;.">Étudiant en 3<sup>e</sup> année d'école d'ingénieur à l'ESAIP, Aix-en-Provence. Je recherche un <strong>stage de 2 mois à l'étranger</strong>.</p>
+      <a class="btn" href="#projets" data-en="See my projects">Voir mes projets</a>
+      <a class="btn ghost cv-btn" href="CV%20Lacin%20Ada.pdf" download="CV Lacin Ada.pdf" data-en="Download my CV">Télécharger mon CV</a>
+    </div>
+    <div class="term" id="term">
+      <div class="top" aria-hidden="true"><b></b><b></b><b></b><span>lacin@esaip: ~</span></div>
+      <div class="t-body" id="t-body">
+      <div aria-hidden="true"><span class="t-pr">lacin@esaip:~$</span> <span data-en="cat looking-for.js">cat recherche.js</span></div>
+<pre aria-hidden="true" data-en="&lt;span class=&quot;k&quot;&gt;const&lt;/span&gt; lookingFor = {
+  type: &lt;span class=&quot;s&quot;&gt;&quot;internship&quot;&lt;/span&gt;,
+  duration: &lt;span class=&quot;s&quot;&gt;&quot;2 months&quot;&lt;/span&gt;,
+  location: &lt;span class=&quot;s&quot;&gt;&quot;abroad&quot;&lt;/span&gt;,
+  school: &lt;span class=&quot;s&quot;&gt;&quot;ESAIP · Year 3&quot;&lt;/span&gt;,
+  available: &lt;span class=&quot;k&quot;&gt;true&lt;/span&gt;
+};"><span class="k">const</span> recherche = {
+  type: <span class="s">"stage"</span>,
+  durée: <span class="s">"2 mois"</span>,
+  lieu: <span class="s">"à l'étranger"</span>,
+  école: <span class="s">"ESAIP · ING 3"</span>,
+  dispo: <span class="k">true</span>
+};</pre>
+      <div class="t-dim" data-en="Type &lt;b&gt;help&lt;/b&gt; to see the commands. Try it 👇">Tape <b>help</b> pour voir les commandes. Essaie 👇</div>
+      <div class="t-out" id="t-out" aria-live="polite"></div>
+      <form class="t-in" id="t-in"><label class="t-pr" for="t-cmd">lacin@esaip:~$</label><input id="t-cmd" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send"></form>
+      </div>
+    </div>
+  </header>
+
+
+  <section id="projets">
+    <div class="mono" data-en="Work">Réalisations</div>
+    <h2 data-en="Selected projects">Projets sélectionnés</h2>
+    <div class="grid">
+      <article class="card">
+        <div class="vis vis-resto" aria-hidden="true"><img class="shot" src="captures/resto.jpg" alt="" loading="lazy" width="960" height="600"><svg viewBox="0 0 120 100" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round">
+          <path class="steam" d="M48 34c-6-6 6-10 0-18"/><path class="steam d2" d="M60 34c-6-6 6-10 0-18"/><path class="steam d3" d="M72 34c-6-6 6-10 0-18"/>
+          <path d="M24 50h72a36 30 0 0 1-72 0z" fill="#fff"/><path d="M44 92h32"/></svg></div>
+        <div class="body">
+          <div class="mono" data-en="Web development / Restaurant">Développement web / Restaurant</div>
+          <h3>Au P'tit Bonheur</h3>
+          <p data-en="Website for a restaurant in Marignane, with online booking and an admin area to edit the content without coding.">Site d'un restaurant à Marignane, avec réservation en ligne et un espace de gestion pour modifier le contenu sans coder.</p>
+          <details><summary data-en="▸ Project details">▸ Détails du projet</summary>
+            <ul data-en="&lt;li&gt;Menu, opening hours, customer reviews, directions&lt;/li&gt;&lt;li&gt;Booking with e-mail confirmation&lt;/li&gt;&lt;li&gt;Password-protected admin area&lt;/li&gt;&lt;li&gt;Node.js server with zero dependencies&lt;/li&gt;"><li>Carte, horaires, avis clients, accès</li><li>Réservation avec e-mail de confirmation</li><li>Espace admin protégé par mot de passe</li><li>Serveur Node.js sans aucune dépendance</li></ul>
+          </details>
+        </div>
+      </article>
+      <article class="card">
+        <div class="vis vis-budget" aria-hidden="true"><img class="shot" src="captures/budget.jpg" alt="" loading="lazy" width="960" height="600"><svg viewBox="0 0 120 100" stroke="#fff" stroke-width="4" stroke-linejoin="round">
+          <rect x="26" y="44" width="68" height="46" rx="6" fill="none"/>
+          <g class="coin"><circle cx="60" cy="36" r="13" fill="#ffd60a" stroke="none"/><text x="60" y="42" text-anchor="middle" font-size="16" font-weight="700" fill="#7a5600" stroke="none" font-family="Space Grotesk, sans-serif">€</text></g>
+          <path d="M26 56l34 22 34-22v28a6 6 0 0 1-6 6H32a6 6 0 0 1-6-6z" fill="#14b9a0"/></svg></div>
+        <div class="body">
+          <div class="mono" data-en="Mobile app / PWA">Application mobile / PWA</div>
+          <h3>Budget Zen</h3>
+          <p data-en="Envelope budgeting app: log an expense in 3 seconds, no bank connection, no subscription.">Application de budget par enveloppes : saisie en 3 secondes, sans connexion bancaire ni abonnement.</p>
+          <details><summary data-en="▸ Project details">▸ Détails du projet</summary>
+            <ul data-en="&lt;li&gt;Installs on the phone like a native app&lt;/li&gt;&lt;li&gt;Works offline&lt;/li&gt;&lt;li&gt;Data stored only on the device&lt;/li&gt;"><li>S'installe sur le téléphone comme une vraie app</li><li>Fonctionne hors ligne</li><li>Données stockées uniquement sur l'appareil</li></ul>
+          </details>
+        </div>
+      </article>
+      <article class="card">
+        <div class="vis vis-qr" aria-hidden="true"><img class="shot" src="captures/qr.jpg" alt="" loading="lazy" width="960" height="600"><svg viewBox="0 0 120 100" fill="#fff">
+          <g fill="none" stroke="#fff" stroke-width="5"><rect x="27" y="12" width="20" height="20" rx="3"/><rect x="73" y="12" width="20" height="20" rx="3"/><rect x="27" y="58" width="20" height="20" rx="3"/></g>
+          <rect x="34" y="19" width="6" height="6"/><rect x="80" y="19" width="6" height="6"/><rect x="34" y="65" width="6" height="6"/>
+          <rect x="55" y="12" width="8" height="8"/><rect x="55" y="28" width="8" height="8"/><rect x="55" y="44" width="8" height="8"/><rect x="71" y="44" width="8" height="8"/><rect x="85" y="44" width="8" height="8"/><rect x="63" y="60" width="8" height="8"/><rect x="79" y="60" width="8" height="8"/><rect x="55" y="74" width="8" height="8"/><rect x="85" y="74" width="8" height="8"/><rect x="27" y="44" width="8" height="8"/><rect x="41" y="44" width="8" height="8"/>
+          <rect class="scan" x="18" y="10" width="84" height="3" rx="1.5" fill="#ffd60a" style="filter:drop-shadow(0 0 6px #ffd60a)"/></svg></div>
+        <div class="body">
+          <div class="mono" data-en="Web tool / Personal project">Outil web / Projet personnel</div>
+          <h3>QR Durable</h3>
+          <p data-en="QR code generator whose codes never expire, with no redirects and no limited trial.">Générateur de QR codes qui n'expirent jamais, sans redirection ni essai limité.</p>
+          <details><summary data-en="▸ Project details">▸ Détails du projet</summary>
+            <ul data-en="&lt;li&gt;Link, Wi-Fi, business card, SMS&lt;/li&gt;&lt;li&gt;PNG and SVG export&lt;/li&gt;&lt;li&gt;Runs entirely in the browser&lt;/li&gt;"><li>Lien, Wi-Fi, carte de visite, SMS</li><li>Export PNG et SVG</li><li>Tout se passe dans le navigateur</li></ul>
+          </details>
+        </div>
+      </article>
+      <!-- À COMPLÉTER : détails du site Entreprise Lacin quand ils seront disponibles -->
+      <article class="card">
+        <div class="vis vis-maco" aria-hidden="true"><svg viewBox="0 0 120 100" fill="#fff">
+          <rect x="22" y="76" width="36" height="14" rx="2"/><rect x="62" y="76" width="36" height="14" rx="2"/>
+          <rect x="22" y="58" width="16" height="14" rx="2"/><rect x="42" y="58" width="36" height="14" rx="2"/><rect x="82" y="58" width="16" height="14" rx="2"/>
+          <rect x="22" y="40" width="36" height="14" rx="2"/>
+          <rect class="brick" x="62" y="40" width="36" height="14" rx="2" fill="#fff3c4"/></svg></div>
+        <div class="body">
+          <div class="mono" data-en="Web development / Client · 2025">Développement web / Client · 2025</div>
+          <h3>Entreprise Lacin</h3>
+          <p data-en="Website for a masonry company: designed and built the company&#x27;s website.">Site réalisé pour une entreprise de maçonnerie : conception et réalisation du site de l'entreprise.</p>
+          <details><summary data-en="▸ Project details">▸ Détails du projet</summary>
+            <ul data-en="&lt;li&gt;Details coming soon&lt;/li&gt;"><li>Détails à venir</li></ul>
+          </details>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="competences">
+    <div class="mono" data-en="Expertise">Savoir-faire</div>
+    <h2 data-en="Skills">Compétences</h2>
+        <div class="skills">
+      <div class="skill">
+        <div class="ico ico-web" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path class="br-l" d="M10 9l-7 7 7 7"/><path class="br-r" d="M22 9l7 7-7 7"/><path class="blink" d="M18 7l-4 18"/></svg></div>
+        <h3 data-en="Web development">Développement web</h3>
+        <p data-en="I build complete websites, from the interface to the server: fast pages, forms, admin areas and data management.">Je conçois des sites complets, de l'interface jusqu'au serveur : pages rapides, formulaires, espaces d'administration et gestion des données.</p>
+        <div class="chips"><span>HTML</span><span>CSS</span><span>Node.js</span><span>SQL</span></div>
+      </div>
+      <div class="skill">
+        <div class="ico ico-mob" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="16" height="28" rx="3"/><path d="M14 26h4"/><path class="dl" d="M16 8v9m-4-4l4 4 4-4"/></svg></div>
+        <h3 data-en="Mobile apps">Applications mobiles</h3>
+        <p data-en="I develop installable phone apps that work offline and keep data on the device.">Je développe des applications installables sur téléphone, qui fonctionnent hors ligne et gardent les données sur l'appareil.</p>
+        <div class="chips"><span>PWA</span><span>Service Worker</span><span>localStorage</span></div>
+      </div>
+      <div class="skill">
+        <div class="ico ico-ia" aria-hidden="true"><svg viewBox="0 0 32 32" fill="#fff"><path class="spark" d="M16 4c1 6 3 8 9 9-6 1-8 3-9 9-1-6-3-8-9-9 6-1 8-3 9-9z"/><path class="spark2" d="M26 2c.4 2.4 1.2 3.2 3.6 3.6-2.4.4-3.2 1.2-3.6 3.6-.4-2.4-1.2-3.2-3.6-3.6 2.4-.4 3.2-1.2 3.6-3.6z"/></svg></div>
+        <h3 data-en="Artificial intelligence">Intelligence artificielle</h3>
+        <p data-en="I study artificial intelligence as part of my engineering degree, with a focus on data processing and analysis.">J'étudie l'intelligence artificielle dans le cadre de ma formation d'ingénieur, avec un accent sur le traitement et l'analyse de données.</p>
+        <div class="chips"><span data-en="Data processing">Traitement de données</span><span data-en="Data analysis">Analyse de données</span></div>
+      </div>
+      <div class="skill">
+        <div class="ico ico-cyb" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3l11 4v8c0 7-5 12-11 14C10 27 5 22 5 15V7z"/><path class="check" d="M11 16l4 4 7-8"/></svg></div>
+        <h3 data-en="Cybersecurity &amp;amp; networks">Cybersécurité &amp; réseaux</h3>
+        <p data-en="I work on system and network security: configuring network equipment, security testing and administering Linux and Windows machines.">Je travaille la sécurité des systèmes et des réseaux : configuration d'équipements réseau, tests de sécurité et administration de machines Linux et Windows.</p>
+        <div class="chips"><span>Cisco</span><span>Kali Linux</span><span>Linux</span><span>Bash</span><span>Windows</span><span>SQL</span></div>
+      </div>
+      <div class="skill">
+        <div class="ico ico-prog" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><rect x="3" y="5" width="26" height="22" rx="3"/><path class="prompt" d="M9 12l4 4-4 4" stroke-linejoin="round"/><path class="blink" d="M16 21h7"/></svg></div>
+        <h3 data-en="Programming">Programmation</h3>
+        <p data-en="I program in several languages, from low-level to object-oriented, and use version control to work cleanly in a team.">Je programme dans plusieurs langages, du bas niveau à l'orienté objet, et je versionne mon code pour travailler proprement en équipe.</p>
+        <div class="chips"><span>Python</span><span>Java</span><span>C</span><span>GitHub</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cours">
+    <div class="mono" data-en="Curriculum">Cursus</div>
+    <h2 data-en="My courses">Mes cours</h2>
+    <div class="gm">
+      <div class="gm-top">
+        <label class="gm-search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 14 15.5l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg><input type="search" id="gm-q" autocomplete="off"></label>
+        <span class="gm-count" id="gm-count"></span>
+      </div>
+      <div class="gm-tabs" role="tablist">
+        <button class="gm-tab" role="tab" data-y="all" style="--c:#0b57d0" aria-selected="true"><i></i><span data-en="All">Tous</span></button>
+        <button class="gm-tab" role="tab" data-y="1" style="--c:#188038" aria-selected="false"><i></i><span data-en="Year 1">1re année</span></button>
+        <button class="gm-tab" role="tab" data-y="2" style="--c:#e37400" aria-selected="false"><i></i><span data-en="Year 2">2e année</span></button>
+        <button class="gm-tab" role="tab" data-y="3" style="--c:#c5221f" aria-selected="false"><i></i><span data-en="Year 3">3e année</span></button>
+        <button class="gm-tab future" role="tab" data-y="4" style="--c:#80868b" aria-selected="false"><i></i><span data-en="Year 4">4e année</span></button>
+        <button class="gm-tab future" role="tab" data-y="5" style="--c:#80868b" aria-selected="false"><i></i><span data-en="Year 5">5e année</span></button>
+      </div>
+      <ul class="gm-list" id="gm-list"></ul>
+    </div>
+  </section>
+
+  <section id="parcours" class="split">
+    <div>
+      <div class="mono" data-en="Education">Formation</div>
+      <h2 data-en="Background">Parcours</h2>
+      <p class="side" data-en="ESAIP · Computer Science &amp;amp; Networks&lt;br&gt;Aix-en-Provence, France">ESAIP · Informatique et Réseaux<br>Aix-en-Provence</p>
+    </div>
+        <ol class="tl">
+      <li><div class="mono" data-en="Since 2023">Depuis 2023</div><h3 data-en="ESAIP · Engineering school">ESAIP · École d'ingénieurs</h3><p data-en="Integrated preparatory cycle, then engineering cycle specialising in Computer Science &amp;amp; Networks. Currently in Year 3 of 5.">Cycle préparatoire intégré, puis cycle ingénieur en spécialité Informatique et Réseaux. Actuellement en 3<sup>e</sup> année.</p></li>
+      <li><div class="mono">2023</div><h3 data-en="French Baccalaureate STI2D · With honours">Baccalauréat STI2D · Mention Bien</h3><p data-en="Lycée Saint-Louis Sainte-Marie, Gignac-la-Nerthe, France.">Lycée Saint-Louis Sainte-Marie, Gignac-la-Nerthe.</p></li>
+    </ol>
+  </section>
+
+  <section id="cv">
+    <div class="mono" data-en="On one page">En une page</div>
+    <h2 data-en="My CV">Mon CV</h2>
+    <p data-en="My background, skills and experience gathered in one PDF.">Mon parcours, mes compétences et mes expériences rassemblés dans un PDF.</p>
+    <a class="btn cv-btn" href="CV%20Lacin%20Ada.pdf" download="CV Lacin Ada.pdf" data-en="↓ Download the PDF">↓ Télécharger le PDF</a>
+  </section>
+
+  <section id="contact">
+    <div class="mono" data-en="Get in touch">Me joindre</div>
+    <h2>Contact</h2>
+    <p data-en="An internship offer or a question? Get in touch.">Une offre de stage, une question ? Contactez-moi.</p>
+    <a class="bigmail" id="mail" href="#contact">M'écrire</a><br>
+    <a class="btn social" href="https://www.linkedin.com/in/adalacin13/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" class="ic-li" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span class="lbl">LinkedIn</span></a>
+    <a class="btn social" href="https://github.com/naatix13" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" class="ic-gh" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg><span class="lbl">GitHub</span></a>
+    <button class="btn social" id="tel" type="button"><svg viewBox="0 0 24 24" class="ic-ph" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span class="lbl" data-en="Show number">Afficher le numéro</span></button>
+  </section>
+</main>
+<footer><div class="wrap">© 2026 Lacin Ada</div></footer>
+<script>
+  // Mes cours (relevés sur Moodle) : [année, semestre, domaine, nom FR, nom EN, description FR, description EN]
+  const CAT = {
+    dev:  ['Développement', 'Development', '#1a73e8'], net: ['Réseaux', 'Networks', '#c5221f'],
+    sys:  ['Systèmes', 'Systems', '#188038'], elec: ['Électronique', 'Electronics', '#e37400'],
+    math: ['Maths & données', 'Maths & data', '#8430ce'], proj: ['Gestion de projet', 'Project management', '#007b83'],
+    maj: ['Majeure', 'Major', '#5f6368'],
+  };
+  const COURSES = [
+    [1,1,'sys',"Architecture matérielle","Computer hardware architecture","Composants d'un ordinateur, représentation des données et fonctionnement du processeur.","Computer components, data representation and how a processor works."],
+    [1,2,'dev',"Algorithmique","Algorithms","Bases de l'algorithmique : variables, boucles, fonctions et structures de données.","Algorithm basics: variables, loops, functions and data structures."],
+    [1,2,'dev',"Développement web","Web development","Création de pages web en HTML et CSS.","Building web pages with HTML and CSS."],
+    [1,2,'sys',"Système d'exploitation (UNIX)","Operating systems (UNIX)","Prise en main d'UNIX : ligne de commande, fichiers, droits et processus.","Getting started with UNIX: command line, files, permissions and processes."],
+    [1,2,'math',"Traitement statistique","Statistical processing","Statistiques descriptives et traitement de séries de données.","Descriptive statistics and processing data series."],
+    [2,3,'dev',"Algorithmique avancée","Advanced algorithms","Récursivité, complexité, tris et structures de données avancées.","Recursion, complexity, sorting and advanced data structures."],
+    [2,3,'sys',"Architecture des ordinateurs","Computer architecture","Fonctionnement interne du processeur, de la mémoire et des entrées-sorties.","Inner workings of the processor, memory and I/O."],
+    [2,3,'elec',"Électrocinétique","Circuit analysis","Lois des circuits électriques, analyse en régime continu et alternatif.","Electric circuit laws, DC and AC analysis."],
+    [2,3,'elec',"Électronique","Electronics","Composants électroniques et montages de base.","Electronic components and basic circuits."],
+    [2,3,'proj',"Gestion de projet informatique","IT project management","Organisation, planification et suivi d'un projet logiciel.","Organising, planning and tracking a software project."],
+    [2,3,'dev',"Modélisation et spécification (UML)","Modelling and specification (UML)","Modéliser une application avec les diagrammes UML.","Modelling an application with UML diagrams."],
+    [2,3,'elec',"Optique","Optics","Bases de l'optique géométrique et ondulatoire.","Fundamentals of geometric and wave optics."],
+    [2,3,'sys',"Programmation système 3 (langage C)","Systems programming 3 (C)","Programmation en C : pointeurs, mémoire et fichiers.","C programming: pointers, memory and files."],
+    [2,3,'net',"Protocoles et réseaux","Protocols and networks","Modèle OSI, TCP/IP et principaux protocoles réseau.","OSI model, TCP/IP and key network protocols."],
+    [2,3,'dev',"Théorie des langages","Formal language theory","Automates, grammaires et expressions régulières.","Automata, grammars and regular expressions."],
+    [2,4,'dev',"Bases de données","Databases","Conception de bases de données relationnelles et requêtes SQL.","Relational database design and SQL queries."],
+    [2,4,'elec',"Filtrage analogique","Analog filtering","Conception et analyse de filtres analogiques.","Designing and analysing analog filters."],
+    [2,4,'sys',"Infrastructure et administration des systèmes","Infrastructure and system administration","Mise en place et administration de serveurs et de services.","Setting up and administering servers and services."],
+    [2,4,'net',"Instrumentation et fibre optique","Instrumentation and fibre optics","Mesures et transmission par fibre optique.","Measurements and fibre-optic transmission."],
+    [2,4,'sys',"Introduction aux systèmes embarqués","Introduction to embedded systems","Programmation de microcontrôleurs et interaction avec le matériel.","Programming microcontrollers and interfacing with hardware."],
+    [2,4,'dev',"Programmation orientée objet","Object-oriented programming","Classes, héritage et polymorphisme.","Classes, inheritance and polymorphism."],
+    [2,4,'sys',"Programmation système 4 (langage C)","Systems programming 4 (C)","Processus, threads et communication entre programmes en C.","Processes, threads and inter-process communication in C."],
+    [2,4,'proj',"Projet de développement","Development project","Réalisation d'une application en équipe, de la conception à la livraison.","Building an application as a team, from design to delivery."],
+    [2,4,'net',"Réseaux : routage et communication","Networks: routing and communication","Adressage IP, routage et configuration d'équipements réseau.","IP addressing, routing and configuring network equipment."],
+    [3,5,'net',"Réseaux (CCNA 1-2)","Networking (Cisco CCNA 1–2)","Cursus Cisco CCNA : commutation, routage et VLAN sur équipements Cisco.","Cisco CCNA curriculum: switching, routing and VLANs on Cisco equipment."],
+    [3,5,'sys',"Administration Linux","Linux administration","Gestion des utilisateurs, des services et scripts Bash sous Linux.","Managing users, services and Bash scripts on Linux."],
+    [3,5,'sys',"Virtualisation & environnements de travail","Virtualisation & work environments","Machines virtuelles, conteneurs et environnements de développement.","Virtual machines, containers and development environments."],
+    [3,5,'dev',"Base de données relationnelle (SQL)","Relational databases (SQL)","Modélisation des données et requêtes SQL avancées.","Data modelling and advanced SQL queries."],
+    [3,5,'dev',"Développement web (front/back)","Web development (front/back end)","Applications web complètes, de l'interface au serveur.","Full web applications, from interface to server."],
+    [3,5,'dev',"Programmation orientée objet","Object-oriented programming","Approfondissement de la conception orientée objet.","Advanced object-oriented design."],
+    [3,5,'dev',"Modélisation UML","UML modelling","Conception orientée objet avec UML.","Object-oriented design with UML."],
+    [3,5,'dev',"Spécification et tests","Specification and testing","Rédiger des spécifications et tester un logiciel.","Writing specifications and testing software."],
+    [3,5,'math',"Logique propositionnelle","Propositional logic","Logique formelle et raisonnement appliqués à l'informatique.","Formal logic and reasoning applied to computer science."],
+    [3,5,'math',"Mathématiques pour le numérique","Mathematics for computing","Outils mathématiques utilisés en informatique.","Mathematical tools used in computing."],
+    [3,5,'math',"Probabilités – Statistiques","Probability and statistics","Probabilités et statistiques pour l'analyse de données.","Probability and statistics for data analysis."],
+    [3,5,'proj',"Gestion de projet","Project management","Méthodes de gestion de projet et travail en équipe.","Project management methods and teamwork."],
+    // 4e et 5e année : programme prévu, d'après la page officielle du cycle ingénieur du numérique (esaip.org). Affiché en grisé.
+    [4,7,'math',"Traitement de l'image","Image processing","Analyse et transformation d'images numériques.","Analysing and transforming digital images."],
+    [4,7,'math',"Algorithmes d'optimisation","Optimisation algorithms","Méthodes pour trouver la meilleure solution à un problème.","Methods for finding the best solution to a problem."],
+    [4,7,'math',"Programmation linéaire","Linear programming","Modéliser et résoudre des problèmes d'optimisation linéaire.","Modelling and solving linear optimisation problems."],
+    [4,7,'math',"Statistiques et modélisation probabiliste","Statistics and probabilistic modelling","Modèles statistiques pour comprendre et prévoir les données.","Statistical models to understand and predict data."],
+    [4,7,'dev',"Programmation back end","Back-end programming","Logique côté serveur, API et bases de données.","Server-side logic, APIs and databases."],
+    [4,7,'dev',"DevOps","DevOps","Intégration et déploiement continus d'applications.","Continuous integration and deployment of applications."],
+    [4,7,'math',"Machine Learning","Machine learning","Algorithmes qui apprennent à partir des données.","Algorithms that learn from data."],
+    [4,7,'dev',"Projet de développement éco-conçu","Eco-designed development project","Développer une application en limitant son impact environnemental.","Building an application while limiting its environmental impact."],
+    [4,7,'dev',"Développement Android","Android development","Création d'applications mobiles Android.","Building Android mobile apps."],
+    [4,7,'sys',"Virtualisation des données","Data virtualisation","Accéder à des données réparties comme à une source unique.","Accessing distributed data as a single source."],
+    [4,7,'sys',"Introduction au cloud computing","Introduction to cloud computing","Services cloud, hébergement et déploiement à distance.","Cloud services, hosting and remote deployment."],
+    [4,7,'net',"Réseaux LAN / WAN","LAN / WAN networks","Conception de réseaux locaux et étendus.","Designing local and wide-area networks."],
+    [4,7,'sys',"Administration des systèmes Windows","Windows system administration","Gestion de serveurs Windows et des services d'annuaire.","Managing Windows servers and directory services."],
+    [4,7,'net',"Fondamentaux de la cybersécurité","Cybersecurity fundamentals","Menaces, vulnérabilités et bonnes pratiques de sécurité.","Threats, vulnerabilities and security best practices."],
+    [4,7,'maj',"Majeure Cybersécurité ou Intelligence artificielle","Major: Cybersecurity or Artificial Intelligence","Spécialisation choisie en 4e année. En cybersécurité, préparation de la certification CEH (Ethical Hacker).","Specialisation chosen in year 4. The cybersecurity major prepares the CEH (Ethical Hacker) certification."],
+    [4,7,'proj',"Gestion de projet agile","Agile project management","Méthodes agiles et travail en itérations courtes.","Agile methods and short iterations."],
+    [4,7,'proj',"Projet scientifique d'initiation à la recherche","Introductory research project","Premier projet de recherche encadré.","A first supervised research project."],
+    [4,7,'proj',"Stage","Internship","Stage en entreprise de 4e année.","Year 4 company internship."],
+    [5,9,'math',"Détection d'anomalies et fraude avec Python","Anomaly and fraud detection with Python","Repérer des comportements anormaux dans des données.","Spotting abnormal behaviour in data."],
+    [5,9,'proj',"Projet métier","Professional project","Projet appliqué en lien avec le futur métier.","Applied project linked to the future job."],
+    [5,9,'proj',"Éthique de l'ingénieur","Engineering ethics","Responsabilité et enjeux éthiques du métier d'ingénieur.","Responsibility and ethical issues in engineering."],
+    [5,9,'proj',"Projet de fin d'études","Final-year project","Stage de fin d'études en entreprise.","End-of-studies internship in a company."],
+  ];
+  const YEAR = { 1: ['1re année', 'Year 1'], 2: ['2e année', 'Year 2'], 3: ['3e année · IR', 'Year 3 · CS & Networks'], 4: ['4e année', 'Year 4'], 5: ['5e année', 'Year 5'] };
+  const gm = { list: document.getElementById('gm-list'), q: document.getElementById('gm-q'), count: document.getElementById('gm-count'), year: 'all', lang: 'fr', stars: new Set() };
+  const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  function renderCourses() {
+    const L = gm.lang === 'en' ? 1 : 0, q = gm.q.value.trim().toLowerCase();
+    gm.q.placeholder = L ? 'Search my courses' : 'Rechercher dans mes cours';
+    // Comme Gmail : le semestre le plus récent en haut, puis les années à venir (grisées) à la fin, dans l'ordre
+    const later = c => c[0] > 3, rows = COURSES.map((c, i) => [c, i]).sort(([a], [b]) => later(a) - later(b) || (later(a) ? a[1] - b[1] : b[1] - a[1])).filter(([c]) =>
+      (gm.year === 'all' || String(c[0]) === gm.year) &&
+      (!q || [c[3 + L], c[5 + L], CAT[c[2]][L]].join(' ').toLowerCase().includes(q)));
+    gm.count.textContent = rows.length ? `1–${rows.length} ${L ? 'of' : 'sur'} ${COURSES.length}` : '';
+    gm.list.innerHTML = rows.length ? rows.map(([c, i]) => {
+      const [name, from, color] = [c[3 + L], CAT[c[2]][L], CAT[c[2]][2]], cur = c[0] === 3, fut = later(c);
+      return `<li class="gm-row${cur ? ' unread' : ''}${fut ? ' future' : ''}" data-i="${i}">
+        <div class="gm-line" role="button" tabindex="0" aria-expanded="false">
+          <button class="gm-star" type="button" aria-pressed="${gm.stars.has(i)}" aria-label="${L ? 'Star' : 'Favori'}">${gm.stars.has(i) ? '★' : '☆'}</button>
+          <span class="gm-av" style="background:${color}" aria-hidden="true">${from[0]}</span>
+          <span class="gm-from">${esc(from)}</span>
+          <span class="gm-sub">${cur ? `<span class="gm-new">${L ? 'Current' : 'En cours'}</span>` : ''}<b>${esc(name)}</b><span class="gm-snip"> — ${esc(c[5 + L])}</span></span>
+          <span class="gm-date">${fut ? (c[0] === 4 ? '2027-28' : '2028-29') : 'S' + c[1]}</span>
+        </div>
+        <div class="gm-body">${esc(c[5 + L])}<div class="gm-tags"><span>${esc(YEAR[c[0]][L])}</span>${fut ? `<span>${L ? 'Upcoming · planned programme' : 'À venir · programme prévu'}</span>` : `<span>${L ? 'Semester' : 'Semestre'} ${c[1]}</span>`}<span>${esc(from)}</span></div></div>
+      </li>`;
+    }).join('') : `<li class="gm-empty">${L ? 'No course matches your search.' : 'Aucun cours ne correspond à votre recherche.'}</li>`;
+  }
+  gm.q.addEventListener('input', renderCourses);
+  document.querySelectorAll('.gm-tab').forEach(t => t.addEventListener('click', () => {
+    document.querySelectorAll('.gm-tab').forEach(x => x.setAttribute('aria-selected', x === t));
+    gm.year = t.dataset.y; renderCourses();
+  }));
+  const toggleRow = row => { const open = row.classList.toggle('open'); row.querySelector('.gm-line').setAttribute('aria-expanded', open); };
+  gm.list.addEventListener('click', e => {
+    const row = e.target.closest('.gm-row'); if (!row) return;
+    const star = e.target.closest('.gm-star');
+    if (star) { const i = +row.dataset.i; gm.stars.has(i) ? gm.stars.delete(i) : gm.stars.add(i); star.setAttribute('aria-pressed', gm.stars.has(i)); star.textContent = gm.stars.has(i) ? '★' : '☆'; return; }
+    toggleRow(row);
+  });
+  gm.list.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('gm-line')) { e.preventDefault(); toggleRow(e.target.closest('.gm-row')); }
+  });
+
+  // Thème clair / sombre : suit le réglage de l'appareil, sauf si le visiteur a choisi ; le choix est mémorisé.
+  const themeBtn = document.getElementById('theme');
+  const themeLabel = () => {
+    const dark = document.documentElement.dataset.theme === 'dark', en = document.documentElement.lang === 'en';
+    themeBtn.setAttribute('aria-pressed', dark);
+    themeBtn.setAttribute('aria-label', en ? 'Dark mode' : 'Mode sombre');
+  };
+  themeBtn.addEventListener('click', () => {
+    const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = t; themeLabel();
+    try { localStorage.setItem('theme', t); } catch {}
+  });
+
+  // Langue : français par défaut, anglais pour les navigateurs non francophones ; le choix du visiteur est mémorisé.
+  // Chaque texte traduit porte sa version anglaise dans data-en, juste à côté du français.
+  const CV = { fr: ['CV%20Lacin%20Ada.pdf', 'CV Lacin Ada.pdf'], en: ['CV%20Lacin%20Ada%20EN.pdf', 'CV Lacin Ada EN.pdf'] };
+  const langBtn = document.getElementById('lang');
+  const setLang = l => {
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-en]').forEach(el => {
+      if (!('fr' in el.dataset)) el.dataset.fr = el.innerHTML;
+      el.innerHTML = l === 'en' ? el.dataset.en : el.dataset.fr;
+    });
+    document.querySelectorAll('.cv-btn').forEach(b => { b.href = CV[l][0]; b.download = CV[l][1]; });
+    langBtn.textContent = l === 'en' ? 'FR' : 'EN';
+    gm.lang = l; renderCourses(); themeLabel();
+    document.dispatchEvent(new Event('langchange'));
+    langBtn.setAttribute('aria-label', l === 'en' ? 'Afficher le site en français' : 'View the site in English');
+    try { localStorage.setItem('lang', l); } catch {}
+  };
+  let saved = null; try { saved = localStorage.getItem('lang'); } catch {}
+  setLang(saved || (navigator.language.startsWith('fr') ? 'fr' : 'en'));
+  langBtn.addEventListener('click', () => setLang(document.documentElement.lang === 'en' ? 'fr' : 'en'));
+
+
+  // Fond « réseau » : des nœuds qui dérivent et se relient quand ils sont proches, et se branchent sur la souris.
+  (() => {
+    const cv = document.getElementById('net'), ctx = cv.getContext('2d'), hero = document.getElementById('accueil');
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches, D = 130;
+    let W = 0, H = 0, pts = [], mouse = null, visible = true;
+    const size = () => {
+      const w = cv.clientWidth, h = Math.round(hero.getBoundingClientRect().bottom + scrollY);
+      if (w === W && h === H) return; // la barre d'adresse mobile déclenche des resize : on ne regénère que si la taille change
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      W = w; H = h; cv.style.height = H + 'px'; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      pts = Array.from({ length: Math.min(90, Math.round(W * H / 16000)) }, () => ({
+        x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35, r: Math.random() * 1.8 + 1.2 }));
+    };
+    const draw = () => {
+      ctx.clearRect(0, 0, W, H);
+      if (!still) for (const p of pts) { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1; }
+      ctx.lineWidth = 1;
+      pts.forEach((a, i) => {
+        for (let j = i + 1; j < pts.length; j++) {
+          const b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+          if (d < D) { ctx.strokeStyle = `rgba(194,24,91,${(1 - d / D) * .25})`; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+        }
+        if (mouse) {
+          const d = Math.hypot(a.x - mouse.x, a.y - mouse.y);
+          if (d < D * 1.4) { ctx.strokeStyle = `rgba(255,138,61,${(1 - d / (D * 1.4)) * .55})`; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke(); }
+        }
+      });
+      ctx.fillStyle = 'rgba(194,24,91,.45)';
+      for (const p of pts) { ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill(); }
+      if (visible && !still) requestAnimationFrame(draw);
+    };
+    size(); draw();
+    addEventListener('resize', () => { size(); if (still) draw(); });
+    document.fonts && document.fonts.ready.then(() => { size(); if (still) draw(); });
+    addEventListener('pointermove', e => { mouse = e.pageY < H ? { x: e.pageX, y: e.pageY } : null; }, { passive: true });
+    document.addEventListener('pointerleave', () => { mouse = null; });
+    // Pause quand l'accueil n'est plus à l'écran, pour ne rien consommer pendant la lecture du reste.
+    new IntersectionObserver(([e]) => { const was = visible; visible = e.isIntersecting; if (visible && !was && !still) requestAnimationFrame(draw); }).observe(hero);
+  })();
+
+  // Apparition au défilement, en léger décalé dans chaque groupe de cartes
+  const items = document.querySelectorAll('section .mono, section h2, .card, .skill, .tl li, .gm, #cv p, #contact p, .bigmail');
+  items.forEach(el => {
+    el.classList.add('reveal');
+    el.style.transitionDelay = Math.min([...el.parentNode.children].indexOf(el), 4) * 90 + 'ms';
+  });
+  const seen = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -8% 0px' });
+  items.forEach(el => seen.observe(el));
+
+
+  // Lien du menu actif + barre de progression de lecture
+  const links = [...document.querySelectorAll('nav .links a')];
+  const bar = document.querySelector('.progress');
+  const onScroll = () => {
+    const h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    bar.style.transform = `scaleX(${max > 0 ? h.scrollTop / max : 0})`;
+    let cur = '';
+    for (const a of links) { const sec = document.querySelector(a.hash); if (sec && sec.getBoundingClientRect().top < innerHeight * .4) cur = a.hash; }
+    links.forEach(a => a.classList.toggle('on', a.hash === cur));
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  // Numéro découpé pour que les robots qui aspirent les pages ne le lisent pas en clair.
+  document.getElementById('tel').addEventListener('click', e => {
+    const n = ['06', '23', '33', '33', '84'], a = document.createElement('a');
+    const lbl = document.createElement('span'); lbl.className = 'lbl'; lbl.textContent = n.join(' ');
+    a.className = 'btn social open'; a.href = 'tel:+33' + n.join('').slice(1); a.append(e.currentTarget.querySelector('svg'), lbl);
+    e.currentTarget.replaceWith(a); a.focus();
+  });
+  // Adresse assemblée au chargement pour que les robots à spam qui lisent le code brut ne la trouvent pas.
+  const mail = document.getElementById('mail'), adr = ['adalcn.pro', 'gmail.com'].join('@');
+  mail.href = 'mailto:' + adr; mail.textContent = adr;
+
+  // Terminal interactif de l'accueil : commandes en français ou en anglais, réponses dans la langue du site.
+  (() => {
+    const out = document.getElementById('t-out'), input = document.getElementById('t-cmd'), body = document.getElementById('t-body');
+    const en = () => document.documentElement.lang === 'en', T = (fr, e) => en() ? e : fr;
+    const line = (html, cls = '') => { const d = document.createElement('div'); d.className = cls; d.innerHTML = html; out.append(d); };
+    const go = (id, fr, e) => `<a href="#${id}">→ ${T(fr, e)}</a>`;
+    const CMDS = {
+      help: () => [
+        ['whoami', T('qui je suis', 'who I am')], [T('stage', 'internship'), T('ce que je recherche', 'what I am looking for')],
+        ['skills', T('mes compétences', 'my skills')], [T('projets', 'projects'), T('mes projets', 'my projects')],
+        [T('cours', 'courses'), T('mes cours', 'my courses')], ['contact', T('me contacter', 'contact me')],
+        ['cv', T('télécharger mon CV', 'download my CV')], ['ls', T('lister le contenu', 'list contents')],
+        ['ping', T('tester la connexion', 'test the connection')], ['en / fr', T('changer de langue', 'switch language')],
+        ['clear', T("effacer l'écran", 'clear the screen')], ['sudo', T('essaie pour voir', 'try it')],
+      ].map(([c, d]) => `<span class="t-cmd">${c}</span>${d}`),
+      whoami: () => [T("Lacin Ada — élève ingénieur en 3<sup>e</sup> année à l'ESAIP (Informatique &amp; Réseaux).", 'Lacin Ada — third-year engineering student at ESAIP (Computer Science &amp; Networks).'),
+        T('Basé à Marignane. Parle français, turc, anglais (C1) et allemand (B1).', 'Based in Marignane, France. Speaks French, Turkish, English (C1) and German (B1).')],
+      stage: () => [T("Stage de <b>2 mois à l'étranger</b> — développement, réseaux ou cybersécurité.", '<b>2-month internship abroad</b> — software, networks or cybersecurity.'), T('Disponible : <b>oui</b> ✔', 'Available: <b>yes</b> ✔')],
+      skills: () => [
+        `${T('Programmation', 'Programming')} ....... Python · Java · C`, `Web ................ HTML · CSS · Node.js · SQL`,
+        `${T('Réseaux & sécu', 'Networks & sec')} ..... Cisco · Kali Linux · SQL`, `${T('Systèmes', 'Systems')} ........... Linux · Bash · Windows`,
+        go('competences', 'voir la section Compétences', 'see the Skills section')],
+      projets: () => ["Au P'tit Bonheur  " + T('— site de restaurant avec réservation', '— restaurant website with booking'),
+        'Budget Zen        ' + T('— appli de budget hors ligne', '— offline budgeting app'), 'QR Durable        ' + T('— QR codes qui n\'expirent jamais', '— QR codes that never expire'),
+        'Entreprise Lacin  ' + T('— site client (maçonnerie)', '— client website (masonry)'), go('projets', 'voir les projets', 'see the projects')],
+      cours: () => [T('36 cours suivis depuis 2023 : réseaux (CCNA), Linux, C, Java, SQL, UML, virtualisation…', '36 courses taken since 2023: networking (CCNA), Linux, C, Java, SQL, UML, virtualisation…'), go('cours', 'ouvrir la boîte des cours', 'open the course inbox')],
+      contact: () => [`mail ..... <a href="mailto:${adr}">${adr}</a>`, 'linkedin . <a href="https://www.linkedin.com/in/adalacin13/" target="_blank" rel="noopener">linkedin.com/in/adalacin13</a>',
+        'github ... <a href="https://github.com/naatix13" target="_blank" rel="noopener">github.com/naatix13</a>'],
+      cv: () => { const l = en() ? 'en' : 'fr'; return [`<a href="${CV[l][0]}" download="${CV[l][1]}">↓ ${CV[l][1].replace('.pdf', '')}.pdf</a>`]; },
+      ls: () => [T('<span class="t-pr">projets/</span>  <span class="t-pr">competences/</span>  <span class="t-pr">cours/</span>  cv.pdf  contact.txt', '<span class="t-pr">projects/</span>  <span class="t-pr">skills/</span>  <span class="t-pr">courses/</span>  resume.pdf  contact.txt')],
+      ping: () => ['PING lacin-ada: 56 data bytes', T('64 bytes from lacin-ada: icmp_seq=1 ttl=64 — réponse sous 24 h', '64 bytes from lacin-ada: icmp_seq=1 ttl=64 — reply within 24 h')],
+      sudo: () => [`<span class="t-err">${T("Permission refusée. Mais j'aime l'audace 😉", 'Permission denied. But I like the boldness 😉')}</span>`],
+      // changement de langue après l'affichage de la réponse, sinon le terminal rejoué l'afficherait deux fois
+      en: replay => { replay || queueMicrotask(() => setLang('en')); return ['Language set to English.']; }, fr: replay => { replay || queueMicrotask(() => setLang('fr')); return ['Langue : français.']; },
+    };
+    Object.assign(CMDS, { aide: CMDS.help, competences: CMDS.skills, 'compétences': CMDS.skills, projects: CMDS.projets, courses: CMDS.cours, internship: CMDS.stage, recherche: CMDS.stage, resume: CMDS.cv });
+    const hist = []; let h = 0;
+    document.getElementById('t-in').addEventListener('submit', e => {
+      e.preventDefault();
+      const raw = input.value.trim(); input.value = '';
+      if (!raw) return;
+      hist.push(raw); h = hist.length;
+      exec(raw);
+    });
+    // Les commandes déjà tapées sont rejouées quand la langue du site change, pour que tout le terminal suive.
+    let shown = [];
+    const exec = (raw, replay) => {
+      const name = raw.split(/\s+/)[0].toLowerCase();
+      if (name === 'clear') { out.innerHTML = ''; shown = []; return; }
+      if (!replay) shown.push(raw);
+      line(`<span class="t-pr">lacin@esaip:~$</span> ${raw.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])}`, 't-echo');
+      const run = CMDS[name];
+      (run ? run(replay) : [`<span class="t-err">${T('commande introuvable', 'command not found')} : ${name.replace(/[^\w\-À-ÿ]/g, '')}</span> — ${T('tape', 'type')} <b>help</b>`]).forEach(t => line(t));
+      body.scrollTop = body.scrollHeight;
+    };
+    document.addEventListener('langchange', () => { out.innerHTML = ''; shown.forEach(r => exec(r, true)); });
+    input.addEventListener('keydown', e => {
+      if (e.key === 'ArrowUp' && h > 0) { input.value = hist[--h]; e.preventDefault(); }
+      if (e.key === 'ArrowDown') { h = Math.min(h + 1, hist.length); input.value = hist[h] || ''; e.preventDefault(); }
+    });
+    body.addEventListener('click', e => { if (!e.target.closest('a') && !getSelection().toString()) input.focus({ preventScroll: true }); });
+  })();
+</script>
+</body>
+</html>
