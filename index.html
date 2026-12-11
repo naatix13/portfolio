@@ -88,8 +88,18 @@
   .reveal.in { opacity:1; transform:none; }
   @media (prefers-reduced-motion:reduce) { .reveal { opacity:1; transform:none; transition:none; } html { scroll-behavior:auto; } }
   @media (max-width:700px) { nav .links a:not(:last-of-type) { display:none; } }
-  .lang { margin-left:22px; padding:6px 12px; border-radius:20px; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow); font:700 13px var(--mono); color:var(--acc); cursor:pointer; transition:transform .2s; }
-  .lang:hover { transform:translateY(-1px); }
+  /* Boutons thème et langue : deux pastilles rondes identiques */
+  .lang { width:38px; height:38px; margin-left:10px; padding:0; display:inline-grid; place-items:center; vertical-align:middle; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow); color:var(--acc); cursor:pointer; transition:transform .2s; }
+  .lang:hover, .lang[aria-expanded="true"] { transform:translateY(-1px); }
+  .lang svg { width:18px; height:18px; stroke:var(--acc); }
+  .lang-wrap { position:relative; }
+  .lang-menu { position:absolute; right:0; top:calc(100% + 10px); min-width:160px; list-style:none; padding:6px; background:var(--card); border:1px solid var(--line); border-radius:12px; box-shadow:var(--shadow-up); animation:menu .18s ease-out; }
+  @keyframes menu { from { opacity:0; transform:translateY(-6px); } }
+  .lang-menu button { width:100%; display:flex; align-items:center; gap:10px; padding:8px 10px; border:0; border-radius:8px; background:none; font:15px "DM Sans", sans-serif; color:var(--txt); cursor:pointer; text-align:left; }
+  .lang-menu button b { font:700 12px var(--mono); color:var(--mut); width:22px; }
+  .lang-menu button:hover, .lang-menu button:focus-visible { background:color-mix(in srgb, var(--acc) 10%, transparent); outline:none; }
+  .lang-menu button[aria-checked="true"] { color:var(--acc); font-weight:700; }
+  .lang-menu button[aria-checked="true"]::after { content:"✓"; margin-left:auto; }
 
   /* Accueil en deux colonnes */
   header { display:grid; grid-template-columns:1.2fr 1fr; gap:40px; align-items:center; padding:90px 0 80px; }
@@ -207,8 +217,8 @@
   footer { padding:40px 0; color:var(--mut); font-size:14px; border-top:1px solid var(--line); }
 
   /* Mode sombre : on redéfinit les variables, plus les quelques couleurs écrites en dur */
-  .theme { margin-left:10px; padding:6px 9px; line-height:0; }
-  .theme svg { width:16px; height:16px; fill:var(--acc); }
+  .theme { margin-left:22px; }
+  .theme svg { fill:var(--acc); stroke:none; }
   .theme .sun, [data-theme="dark"] .theme .moon { display:none; } [data-theme="dark"] .theme .sun { display:inline; }
   [data-theme="dark"] { color-scheme:dark; --bg:radial-gradient(1200px 600px at 15% -10%, #241d31 0%, transparent 60%), radial-gradient(900px 500px at 100% 40%, #1c1726 0%, transparent 70%), #13101a;
     --card:#1e1a27; --line:#342d42; --txt:#eeeaf6; --mut:#aaa3be; --acc:#ff6b9d; --acc2:#ffcf66;
@@ -240,7 +250,8 @@
 <body>
 <nav aria-label="Navigation principale"><div class="wrap">
   <a class="logo" href="#accueil"><span>la/</span><span>Lacin Ada</span></a>
-  <div class="links"><a href="#projets" data-en="Projects">Projets</a><a href="#competences" data-en="Skills">Compétences</a><a href="#cours" data-en="Courses">Cours</a><a href="#parcours" data-en="Background">Parcours</a><a href="#cv" data-en="My CV">Mon CV</a><a href="#contact">Contact</a><button class="lang theme" id="theme" type="button"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M11 1h2v4h-2zM11 19h2v4h-2zM1 11h4v2H1zM19 11h4v2h-4zM4.2 5.6l1.4-1.4 2.8 2.8-1.4 1.4zM15.6 17l1.4-1.4 2.8 2.8-1.4 1.4zM4.2 18.4l2.8-2.8 1.4 1.4-2.8 2.8zM15.6 7l2.8-2.8 1.4 1.4L17 8.4z"/></svg></button><button class="lang" id="lang" type="button">EN</button></div>
+  <div class="links"><a href="#projets" data-en="Projects">Projets</a><a href="#competences" data-en="Skills">Compétences</a><a href="#cours" data-en="Courses">Cours</a><a href="#parcours" data-en="Background">Parcours</a><a href="#cv" data-en="My CV">Mon CV</a><a href="#contact">Contact</a><button class="lang theme" id="theme" type="button"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M11 1h2v4h-2zM11 19h2v4h-2zM1 11h4v2H1zM19 11h4v2h-4zM4.2 5.6l1.4-1.4 2.8 2.8-1.4 1.4zM15.6 17l1.4-1.4 2.8 2.8-1.4 1.4zM4.2 18.4l2.8-2.8 1.4 1.4-2.8 2.8zM15.6 7l2.8-2.8 1.4 1.4L17 8.4z"/></svg></button><span class="lang-wrap"><button class="lang" id="lang" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"/></svg></button>
+    <ul class="lang-menu" id="lang-menu" role="menu" hidden><li role="none"><button role="menuitemradio" type="button" data-l="fr"><b>FR</b>Français</button></li><li role="none"><button role="menuitemradio" type="button" data-l="en"><b>EN</b>English</button></li></ul></span></div>
 </div><div class="progress" aria-hidden="true"></div></nav>
 <canvas id="net" aria-hidden="true"></canvas>
 
@@ -556,7 +567,7 @@
   // Langue : français par défaut, anglais pour les navigateurs non francophones ; le choix du visiteur est mémorisé.
   // Chaque texte traduit porte sa version anglaise dans data-en, juste à côté du français.
   const CV = { fr: ['CV%20Lacin%20Ada.pdf', 'CV Lacin Ada.pdf'], en: ['CV%20Lacin%20Ada%20EN.pdf', 'CV Lacin Ada EN.pdf'] };
-  const langBtn = document.getElementById('lang');
+  const langBtn = document.getElementById('lang'), langMenu = document.getElementById('lang-menu');
   const setLang = l => {
     document.documentElement.lang = l;
     document.querySelectorAll('[data-en]').forEach(el => {
@@ -564,15 +575,28 @@
       el.innerHTML = l === 'en' ? el.dataset.en : el.dataset.fr;
     });
     document.querySelectorAll('.cv-btn').forEach(b => { b.href = CV[l][0]; b.download = CV[l][1]; });
-    langBtn.textContent = l === 'en' ? 'FR' : 'EN';
+    langMenu.querySelectorAll('[data-l]').forEach(b => b.setAttribute('aria-checked', b.dataset.l === l));
     gm.lang = l; renderCourses(); themeLabel();
     document.dispatchEvent(new Event('langchange'));
-    langBtn.setAttribute('aria-label', l === 'en' ? 'Afficher le site en français' : 'View the site in English');
+    langBtn.setAttribute('aria-label', l === 'en' ? 'Language' : 'Langue');
     try { localStorage.setItem('lang', l); } catch {}
   };
   let saved = null; try { saved = localStorage.getItem('lang'); } catch {}
   setLang(saved || (navigator.language.startsWith('fr') ? 'fr' : 'en'));
-  langBtn.addEventListener('click', () => setLang(document.documentElement.lang === 'en' ? 'fr' : 'en'));
+  // Menu des langues : s'ouvre sous le globe, se ferme au choix, au clic ailleurs ou avec Échap.
+  const langItems = [...langMenu.querySelectorAll('[data-l]')];
+  const menu = open => {
+    langMenu.hidden = !open; langBtn.setAttribute('aria-expanded', open);
+    if (open) (langItems.find(b => b.getAttribute('aria-checked') === 'true') || langItems[0]).focus();
+  };
+  langBtn.addEventListener('click', () => menu(langMenu.hidden));
+  langItems.forEach(b => b.addEventListener('click', () => { setLang(b.dataset.l); menu(false); langBtn.focus(); }));
+  langMenu.addEventListener('keydown', e => {
+    const i = langItems.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); langItems[(i + (e.key === 'ArrowDown' ? 1 : -1) + langItems.length) % langItems.length].focus(); }
+    if (e.key === 'Escape' || e.key === 'Tab') { menu(false); if (e.key === 'Escape') langBtn.focus(); }
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('.lang-wrap')) menu(false); });
 
 
   // Fond « réseau » : des nœuds qui dérivent et se relient quand ils sont proches, et se branchent sur la souris.
