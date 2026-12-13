@@ -37,7 +37,40 @@
   nav .links a { text-decoration:none; color:var(--mut); margin-left:22px; font-size:15px; }
   nav .links a:hover, nav .links a:focus-visible { color:var(--txt); }
   nav .links a.on { color:var(--acc); font-weight:700; }
-  .progress { position:absolute; left:0; bottom:-1px; height:3px; width:100%; transform-origin:0 50%; transform:scaleX(0); background:linear-gradient(90deg,#ff5a8a,#ff8a3d); }
+  .progress { position:absolute; left:0; bottom:-2px; height:4px; width:100%; --p:0;
+    background:linear-gradient(90deg,#ff5a8a,#ff8a3d);
+    -webkit-mask:repeating-linear-gradient(90deg, #000 0 8px, transparent 8px 12px); mask:repeating-linear-gradient(90deg, #000 0 8px, transparent 8px 12px);
+    clip-path:inset(0 calc(100% - var(--p) * 100%) 0 0); }
+  .progress::after { content:""; position:absolute; top:0; left:0; width:100%; height:100%; background:linear-gradient(90deg, transparent 0 40%, rgba(255,255,255,.9) 50%, transparent 60%) 0 0 / 30% 100% no-repeat; animation:packet 1.6s linear infinite; }
+  @keyframes packet { from { background-position:-40% 0; } to { background-position:140% 0; } }
+  /* Logo : le slash se trace puis un curseur de terminal clignote, au chargement et au survol */
+  .logo span:first-child i { display:inline-block; font-style:normal; animation:slash .45s .5s both; }
+  .logo span:first-child::after { content:""; display:inline-block; width:6px; height:11px; margin-left:2px; vertical-align:-1px; background:#fff; opacity:0; animation:caret 1s 1s steps(1) 3; }
+  .logo:hover span:first-child i, .logo:focus-visible span:first-child i { animation:slash2 .45s both; }
+  .logo:hover span:first-child::after, .logo:focus-visible span:first-child::after { animation:caret2 1s steps(1) infinite; }
+  @keyframes slash { from { transform:translateY(-6px) rotate(25deg); opacity:0; } }
+  @keyframes slash2 { from { transform:translateY(-6px) rotate(25deg); opacity:0; } }
+  @keyframes caret { 0% { opacity:1; } 50% { opacity:0; } }
+  @keyframes caret2 { 0% { opacity:1; } 50% { opacity:0; } }
+  /* Curseur : rond rose qui suit la souris avec un léger retard (ordinateur seulement) */
+  #cursor { position:fixed; left:0; top:0; z-index:20; width:28px; height:28px; margin:-14px 0 0 -14px; border-radius:50%; border:2px solid var(--acc); pointer-events:none; opacity:0; transition:width .2s, height .2s, margin .2s, background .2s, opacity .3s; }
+  #cursor.on { opacity:.8; }
+  #cursor.big { width:48px; height:48px; margin:-24px 0 0 -24px; background:color-mix(in srgb, var(--acc) 15%, transparent); }
+  @media (hover:none), (pointer:coarse), (prefers-reduced-motion:reduce) { #cursor { display:none; } }
+  @media (prefers-reduced-motion:reduce) { .progress::after, .logo span:first-child i, .logo span:first-child::after { animation:none !important; } }
+  /* Mode recruteur pressé */
+  .rush { display:block; margin-top:18px; padding:0; border:0; background:none; color:var(--acc); font:500 14px var(--mono); cursor:pointer; text-align:left; }
+  .rush:hover, .rush:focus-visible { text-decoration:underline; }
+  .rush-box { margin:auto; max-height:calc(100% - 32px); width:min(520px, calc(100% - 32px)); padding:28px 30px; border:1px solid var(--line); border-radius:18px; background:var(--card); color:var(--txt); box-shadow:var(--shadow-up); }
+  .rush-box::backdrop { background:rgba(10,5,15,.55); backdrop-filter:blur(3px); }
+  .rush-box[open] { animation:rushin .3s cubic-bezier(.2,.8,.2,1); }
+  @keyframes rushin { from { opacity:0; transform:translateY(16px) scale(.97); } }
+  .rush-box h2 { margin:0 0 16px; font-size:24px; }
+  .rush-box dl { display:grid; grid-template-columns:auto 1fr; gap:10px 16px; margin:0; }
+  .rush-box dt { font:700 12px var(--mono); color:var(--acc); text-transform:uppercase; padding-top:3px; }
+  .rush-box dd { margin:0; }
+  .rush-box .btn { margin-top:22px; }
+  .rush-x { position:absolute; top:14px; right:14px; width:34px; height:34px; border-radius:50%; border:1px solid var(--line); background:var(--bg); color:var(--txt); font-size:18px; cursor:pointer; }
 
 
   /* Mes cours, façon boîte de réception Gmail */
@@ -127,7 +160,8 @@
   .dest li { display:grid; grid-template-columns:auto 1fr; column-gap:10px; align-items:center; padding:10px 14px; background:var(--card); border:1px solid var(--line); border-radius:12px; box-shadow:var(--shadow); }
   .dest b { grid-row:span 2; font:700 12px var(--mono); color:var(--acc); background:color-mix(in srgb, var(--acc) 12%, transparent); padding:6px 7px; border-radius:8px; }
   .dest span { font-weight:700; } .dest em { font:12px var(--mono); font-style:normal; color:var(--mut); }
-  @media (prefers-reduced-motion:reduce) { .map .route, .map .pin-ring { animation:none; } }
+  .map .plane { fill:var(--txt); }
+  @media (prefers-reduced-motion:reduce) { .map .route, .map .pin-ring { animation:none; } .map .plane { display:none; } }
 
   /* Mode hacker (commande hack) : tout passe en vert sur noir avec une pluie de caractères */
   #matrix { position:fixed; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; display:none; }
@@ -327,13 +361,14 @@
 <body>
 <div id="intro" aria-hidden="true"><div class="box"><div class="badge">la/</div><div class="cmd"><b>lacin@esaip:~$</b> <span id="intro-txt"></span><i></i></div></div></div>
 <nav aria-label="Navigation principale"><div class="wrap">
-  <a class="logo" href="#accueil"><span>la/</span><span>Lacin Ada</span></a>
+  <a class="logo" href="#accueil"><span>la<i>/</i></span><span>Lacin Ada</span></a>
   <div class="links"><a href="#projets" data-en="Projects">Projets</a><a href="#competences" data-en="Skills">Compétences</a><a href="#cours" data-en="Courses">Cours</a><a href="#parcours" data-en="Background">Parcours</a><a href="#cv" data-en="My CV">Mon CV</a><a href="#contact">Contact</a><button class="lang amb" id="amb" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></button><button class="lang theme" id="theme" type="button"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M11 1h2v4h-2zM11 19h2v4h-2zM1 11h4v2H1zM19 11h4v2h-4zM4.2 5.6l1.4-1.4 2.8 2.8-1.4 1.4zM15.6 17l1.4-1.4 2.8 2.8-1.4 1.4zM4.2 18.4l2.8-2.8 1.4 1.4-2.8 2.8zM15.6 7l2.8-2.8 1.4 1.4L17 8.4z"/></svg></button><span class="lang-wrap"><button class="lang" id="lang" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"/></svg></button>
     <ul class="lang-menu" id="lang-menu" role="menu" hidden><li role="none"><button role="menuitemradio" type="button" data-l="fr"><b>FR</b>Français</button></li><li role="none"><button role="menuitemradio" type="button" data-l="en"><b>EN</b>English</button></li></ul></span></div>
 </div><div class="progress" aria-hidden="true"></div></nav>
 <canvas id="net" aria-hidden="true"></canvas>
 <canvas id="matrix" aria-hidden="true"></canvas>
 <canvas id="season" aria-hidden="true"></canvas>
+<div id="cursor" aria-hidden="true"></div>
 <a class="dispo" id="dispo" href="#contact"><i aria-hidden="true"></i><span data-en="Open to an internship · &lt;b&gt;Contact me&lt;/b&gt;">Disponible pour un stage · <b>Me contacter</b></span></a>
 
 <main class="wrap">
@@ -344,6 +379,19 @@
       <p data-en="Third-year engineering student at ESAIP, Aix-en-Provence, France. I am looking for a &lt;strong&gt;2-month internship abroad&lt;/strong&gt;.">Étudiant en 3<sup>e</sup> année d'école d'ingénieur à l'ESAIP, Aix-en-Provence. Je recherche un <strong>stage de 2 mois à l'étranger</strong>.</p>
       <a class="btn" href="#projets" data-en="See my projects">Voir mes projets</a>
       <a class="btn ghost cv-btn" href="CV%20Lacin%20Ada.pdf" download="CV Lacin Ada.pdf" data-en="Download my CV">Télécharger mon CV</a>
+      <button class="rush" type="button" id="rush" data-en="⚡ In a hurry? The essentials in 10 seconds">⚡ Recruteur pressé ? L'essentiel en 10 secondes</button>
+      <dialog class="rush-box" id="rush-box" aria-labelledby="rush-t">
+        <button class="rush-x" type="button" aria-label="Fermer" data-close>×</button>
+        <h2 id="rush-t" data-en="The essentials">L'essentiel</h2>
+        <dl>
+          <dt data-en="Who">Qui</dt><dd data-en="Lacin Ada, 3rd-year engineering student at ESAIP (Computer Science &amp;amp; Networks)">Lacin Ada, élève ingénieur en 3<sup>e</sup> année à l'ESAIP (Informatique &amp; Réseaux)</dd>
+          <dt data-en="What">Quoi</dt><dd data-en="A 2-month internship: software, networks or cybersecurity">Un stage de 2 mois : développement, réseaux ou cybersécurité</dd>
+          <dt data-en="Where">Où</dt><dd data-en="Abroad: UK, Ireland, Canada, Germany, Switzerland, Turkey… open to others">À l'étranger : Royaume-Uni, Irlande, Canada, Allemagne, Suisse, Turquie… ouvert à d'autres</dd>
+          <dt data-en="Skills">Atouts</dt><dd data-en="Python · Java · C · Web · Cisco · Linux. French, Turkish, English C1, German B1">Python · Java · C · Web · Cisco · Linux. Français, turc, anglais C1, allemand B1</dd>
+          <dt>Contact</dt><dd><a id="rush-mail" href="#contact"></a></dd>
+        </dl>
+        <a class="btn cv-btn" href="CV%20Lacin%20Ada.pdf" download="CV Lacin Ada.pdf" data-en="Download my CV">Télécharger mon CV</a>
+      </dialog>
     </div>
     <div class="term" id="term">
       <div class="top" aria-hidden="true"><b></b><b></b><b></b><span>lacin@esaip: ~</span></div>
@@ -791,11 +839,12 @@
       const [hx, hy] = xy(HOME);
       const routes = Object.values(TARGETS).map(t => {
         const [x, y] = xy(t), mx = (+hx + +x) / 2, my = Math.min(hy, y) - Math.abs(x - hx) * .25 - 12;
-        return `<path class="route" d="M${hx},${hy}Q${mx.toFixed(1)},${my.toFixed(1)} ${x},${y}"/><circle class="pin" cx="${x}" cy="${y}" r="2"/>`;
+        return `<path class="route" id="r${t.join('_')}" d="M${hx},${hy}Q${mx.toFixed(1)},${my.toFixed(1)} ${x},${y}"/><circle class="pin" cx="${x}" cy="${y}" r="2"/>`;
       }).join('');
       // cadrage de l'Amérique du Nord à la Turquie (lon -130 à 50, lat 72 à 15), là où sont les pays visés
       const [x0, y0] = xy([-130, 72]), [x1, y1] = xy([50, 15]);
-      box.innerHTML = `<svg viewBox="${x0} ${y0} ${x1 - x0} ${y1 - y0}">${land}${routes}<circle class="pin-ring" cx="${hx}" cy="${hy}" r="4"/><circle class="pin" cx="${hx}" cy="${hy}" r="2.6"/></svg>`;
+      box.innerHTML = `<svg viewBox="${x0} ${y0} ${x1 - x0} ${y1 - y0}">${land}${routes}<circle class="pin-ring" cx="${hx}" cy="${hy}" r="4"/><circle class="pin" cx="${hx}" cy="${hy}" r="2.6"/><path class="plane" d="M5,0 L-3,-3.6 L-1.4,0 L-3,3.6Z" opacity="0"/></svg>`;
+      fly(box.querySelector('svg'));
     } catch { box.remove(); }
   })();
 
@@ -873,12 +922,47 @@
   items.forEach(el => seen.observe(el));
 
 
+  // Avion qui part de Marignane et suit chaque route l'une après l'autre, seulement quand la carte est visible.
+  function fly(svg) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const plane = svg.querySelector('.plane'), routes = [...svg.querySelectorAll('.route')], DUR = 3200;
+    let k = 0, t0 = 0, shown = false;
+    new IntersectionObserver(([e]) => { shown = e.isIntersecting; if (shown) { t0 = 0; requestAnimationFrame(tick); } }).observe(svg);
+    function tick(now) {
+      if (!shown) return;
+      t0 ||= now;
+      let f = (now - t0) / DUR;
+      if (f >= 1) { k = (k + 1) % routes.length; t0 = now; f = 0; }
+      const r = routes[k], L = r.getTotalLength(), a = r.getPointAtLength(f * L), b = r.getPointAtLength(Math.min(L, f * L + 1));
+      const ang = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
+      plane.setAttribute('transform', `translate(${a.x} ${a.y}) rotate(${ang})`);
+      plane.setAttribute('opacity', Math.min(1, f * 8, (1 - f) * 8).toFixed(2));
+      requestAnimationFrame(tick);
+    }
+  }
+
+  // Mode recruteur pressé : une fenêtre avec l'essentiel.
+  const rushBox = document.getElementById('rush-box');
+  document.getElementById('rush').addEventListener('click', () => rushBox.showModal());
+  rushBox.addEventListener('click', e => { if (e.target === rushBox || e.target.closest('[data-close]')) rushBox.close(); });
+  document.addEventListener('langchange', () => rushBox.querySelector('.rush-x').setAttribute('aria-label', document.documentElement.lang === 'en' ? 'Close' : 'Fermer'));
+
+  // Curseur qui suit la souris avec retard et grossit sur ce qui se clique.
+  (() => {
+    const c = document.getElementById('cursor');
+    if (!matchMedia('(hover:hover) and (pointer:fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let x = 0, y = 0, cx = 0, cy = 0, run = false;
+    const loop = () => { cx += (x - cx) * .2; cy += (y - cy) * .2; c.style.transform = `translate(${cx}px, ${cy}px)`; run = Math.abs(x - cx) + Math.abs(y - cy) > .3; if (run) requestAnimationFrame(loop); };
+    addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; c.classList.add('on'); c.classList.toggle('big', !!e.target.closest('a, button, input, summary, [role=button]')); if (!run) { run = true; requestAnimationFrame(loop); } }, { passive: true });
+    document.addEventListener('pointerleave', () => c.classList.remove('on'));
+  })();
+
   // Lien du menu actif + barre de progression de lecture
   const links = [...document.querySelectorAll('nav .links a')];
   const bar = document.querySelector('.progress');
   const onScroll = () => {
     const h = document.documentElement, max = h.scrollHeight - h.clientHeight;
-    bar.style.transform = `scaleX(${max > 0 ? h.scrollTop / max : 0})`;
+    bar.style.setProperty('--p', max > 0 ? h.scrollTop / max : 0);
     let cur = '';
     for (const a of links) { const sec = document.querySelector(a.hash); if (sec && sec.getBoundingClientRect().top < innerHeight * .4) cur = a.hash; }
     links.forEach(a => a.classList.toggle('on', a.hash === cur));
@@ -894,6 +978,7 @@
   // Adresse assemblée au chargement pour que les robots à spam qui lisent le code brut ne la trouvent pas.
   const mail = document.getElementById('mail'), adr = ['adalcn.pro', 'gmail.com'].join('@');
   mail.href = 'mailto:' + adr; mail.textContent = adr;
+  const rm = document.getElementById('rush-mail'); rm.href = 'mailto:' + adr; rm.textContent = adr;
 
   // Terminal interactif de l'accueil : commandes en français ou en anglais, réponses dans la langue du site.
   (() => {
