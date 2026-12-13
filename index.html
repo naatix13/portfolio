@@ -84,6 +84,22 @@
     -webkit-mask-image:linear-gradient(#000 55%, transparent); mask-image:linear-gradient(#000 55%, transparent); }
   main { position:relative; z-index:1; }
 
+  /* Animation d'entrée : écran terminal qui tape une commande, puis se lève sur l'accueil */
+  #intro { display:none; }
+  .intro body { overflow:hidden; }
+  .intro #intro { display:grid; place-items:center; position:fixed; inset:0; z-index:100; background:#0e0b16; cursor:pointer; clip-path:inset(0 0 0 0); }
+  .intro-out #intro { clip-path:inset(0 0 100% 0); transition:clip-path .75s cubic-bezier(.75,0,.2,1); }
+  #intro .box { display:flex; flex-direction:column; align-items:center; gap:22px; }
+  #intro .badge { font:700 40px var(--mono); color:#fff; background:#c2185b; padding:10px 16px; border-radius:14px; box-shadow:0 10px 40px -6px rgba(255,90,138,.6); animation:pop .6s cubic-bezier(.3,1.6,.5,1) both; }
+  @keyframes pop { from { transform:scale(.3) rotate(-12deg); opacity:0; } }
+  #intro .cmd { font:15px var(--mono); color:#c9d1cf; min-height:1.6em; }
+  #intro .cmd b { color:#3ddcff; font-weight:400; }
+  #intro .cmd i { display:inline-block; width:9px; height:1.1em; vertical-align:-3px; background:#ffd60a; margin-left:3px; animation:blink 1s steps(1) infinite; }
+  .intro-out header > div > *, .intro-out .term { animation:rise .7s cubic-bezier(.2,.7,.2,1) both; }
+  .intro-out header > div > :nth-child(2) { animation-delay:.08s; } .intro-out header > div > :nth-child(3) { animation-delay:.16s; }
+  .intro-out header > div > :nth-child(n+4) { animation-delay:.24s; } .intro-out .term { animation-delay:.3s; }
+  @keyframes rise { from { opacity:0; transform:translateY(26px); } }
+
   /* Apparition au défilement (classe ajoutée par le script, donc tout reste visible sans JavaScript) */
   .reveal { opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
   .reveal.in { opacity:1; transform:none; }
@@ -249,8 +265,10 @@
   [data-theme="dark"] .gm-row.future .gm-from, [data-theme="dark"] .gm-row.future .gm-sub b, [data-theme="dark"] .gm-row.future .gm-snip, [data-theme="dark"] .gm-row.future .gm-date, [data-theme="dark"] .gm-row.future .gm-body, [data-theme="dark"] .gm-tab.future { color:#7d8186; }
 </style>
 <script>/* thème appliqué avant l'affichage, pour éviter un flash blanc */ try { document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch {}</script>
+<script>/* animation d'entrée : une fois par visite, jamais si l'appareil demande moins d'animations */ try { if (!sessionStorage.getItem('intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intro'); } catch {}</script>
 </head>
 <body>
+<div id="intro" aria-hidden="true"><div class="box"><div class="badge">la/</div><div class="cmd"><b>lacin@esaip:~$</b> <span id="intro-txt"></span><i></i></div></div></div>
 <nav aria-label="Navigation principale"><div class="wrap">
   <a class="logo" href="#accueil"><span>la/</span><span>Lacin Ada</span></a>
   <div class="links"><a href="#projets" data-en="Projects">Projets</a><a href="#competences" data-en="Skills">Compétences</a><a href="#cours" data-en="Courses">Cours</a><a href="#parcours" data-en="Background">Parcours</a><a href="#cv" data-en="My CV">Mon CV</a><a href="#contact">Contact</a><button class="lang theme" id="theme" type="button"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M11 1h2v4h-2zM11 19h2v4h-2zM1 11h4v2H1zM19 11h4v2h-4zM4.2 5.6l1.4-1.4 2.8 2.8-1.4 1.4zM15.6 17l1.4-1.4 2.8 2.8-1.4 1.4zM4.2 18.4l2.8-2.8 1.4 1.4-2.8 2.8zM15.6 7l2.8-2.8 1.4 1.4L17 8.4z"/></svg></button><span class="lang-wrap"><button class="lang" id="lang" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"/></svg></button>
@@ -641,6 +659,21 @@
     // Pause quand l'accueil n'est plus à l'écran, pour ne rien consommer pendant la lecture du reste.
     new IntersectionObserver(([e]) => { const was = visible; visible = e.isIntersecting; if (visible && !was && !still) requestAnimationFrame(draw); }).observe(hero);
   })();
+
+  // Animation d'entrée : tape la commande, puis lève l'écran ; un clic ou une touche la passe.
+  if (document.documentElement.classList.contains('intro')) {
+    const root = document.documentElement, txt = document.getElementById('intro-txt'), cmd = './portfolio --start';
+    try { sessionStorage.setItem('intro', '1'); } catch {}
+    let n = 0, done = false;
+    const out = () => {
+      if (done) return; done = true;
+      root.classList.add('intro-out');
+      setTimeout(() => { root.classList.remove('intro', 'intro-out'); document.getElementById('intro').remove(); }, 1100);
+    };
+    const tick = setInterval(() => { txt.textContent = cmd.slice(0, ++n); if (n >= cmd.length) { clearInterval(tick); setTimeout(out, 380); } }, 45);
+    document.getElementById('intro').addEventListener('click', out);
+    addEventListener('keydown', out, { once: true });
+  }
 
   // Apparition au défilement, en léger décalé dans chaque groupe de cartes
   const items = document.querySelectorAll('section .mono, section h2, .card, .skill, .tl li, .gm, #cv p, #contact p, .bigmail');
