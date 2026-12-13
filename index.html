@@ -100,13 +100,17 @@
   .intro-out header > div > :nth-child(n+4) { animation-delay:.24s; } .intro-out .term { animation-delay:.3s; }
   @keyframes rise { from { opacity:0; transform:translateY(26px); } }
 
-  /* Transition en fin de section : annonce la suivante pour inviter à continuer */
-  .next { display:flex; width:fit-content; align-items:center; gap:10px; margin:56px auto 0; padding:10px 18px; border:1px solid var(--line); border-radius:30px; background:var(--card); box-shadow:var(--shadow); font:500 14px var(--mono); color:var(--mut); text-decoration:none; transition:transform .2s, color .2s; }
-  .next:hover, .next:focus-visible { color:var(--acc); transform:translateY(-2px); }
-  .next svg { width:16px; height:16px; stroke:var(--acc); animation:nudge 1.6s ease-in-out infinite; }
-  @keyframes nudge { 50% { transform:translateY(4px); } }
-  .split .next { grid-column:1 / -1; }
-  @media (prefers-reduced-motion:reduce) { .next svg { animation:none; } }
+  /* Pastille fixe « disponible pour un stage » : visible hors de l'accueil et du contact */
+  .dispo { position:fixed; left:50%; bottom:22px; z-index:8; display:flex; align-items:center; gap:10px; max-width:calc(100% - 32px); padding:11px 20px; border-radius:40px; background:var(--txt); color:var(--card); font:500 15px "DM Sans", sans-serif; text-decoration:none; white-space:nowrap; box-shadow:0 12px 30px -8px rgba(20,10,40,.45);
+    transform:translate(-50%, 140%); opacity:0; visibility:hidden; transition:transform .45s cubic-bezier(.2,.8,.2,1), opacity .3s, visibility 0s .45s; }
+  .dispo.show { transform:translate(-50%, 0); opacity:1; visibility:visible; transition-delay:0s; }
+  .dispo.show:hover, .dispo.show:focus-visible { transform:translate(-50%, -3px); }
+  .dispo b { color:var(--acc3); }
+  .dispo i { position:relative; width:9px; height:9px; border-radius:50%; background:#2bd96b; flex:none; }
+  .dispo i::after { content:""; position:absolute; inset:0; border-radius:50%; background:#2bd96b; animation:ping 1.8s ease-out infinite; }
+  @keyframes ping { to { transform:scale(2.8); opacity:0; } }
+  @media (max-width:520px) { .dispo { font-size:14px; padding:10px 16px; } }
+  @media (prefers-reduced-motion:reduce) { .dispo, .dispo.show { transition:none; } .dispo i::after { animation:none; } }
 
   /* Apparition au défilement (classe ajoutée par le script, donc tout reste visible sans JavaScript) */
   .reveal { opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
@@ -283,6 +287,7 @@
     <ul class="lang-menu" id="lang-menu" role="menu" hidden><li role="none"><button role="menuitemradio" type="button" data-l="fr"><b>FR</b>Français</button></li><li role="none"><button role="menuitemradio" type="button" data-l="en"><b>EN</b>English</button></li></ul></span></div>
 </div><div class="progress" aria-hidden="true"></div></nav>
 <canvas id="net" aria-hidden="true"></canvas>
+<a class="dispo" id="dispo" href="#contact"><i aria-hidden="true"></i><span data-en="Open to an internship · &lt;b&gt;Contact me&lt;/b&gt;">Disponible pour un stage · <b>Me contacter</b></span></a>
 
 <main class="wrap">
   <header id="accueil">
@@ -381,7 +386,6 @@
         </div>
       </article>
     </div>
-    <a class="next" href="#competences"><span data-en="Next: my skills">Ensuite : mes compétences</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
   </section>
 
   <section id="competences">
@@ -419,7 +423,6 @@
         <div class="chips"><span>Python</span><span>Java</span><span>C</span><span>GitHub</span></div>
       </div>
     </div>
-    <a class="next" href="#cours"><span data-en="Next: the courses I have taken">Ensuite : les cours que j'ai suivis</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
   </section>
 
   <section id="cours">
@@ -440,7 +443,6 @@
       </div>
       <ul class="gm-list" id="gm-list"></ul>
     </div>
-    <a class="next" href="#parcours"><span data-en="Next: my background">Ensuite : mon parcours</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
   </section>
 
   <section id="parcours" class="split">
@@ -453,7 +455,6 @@
       <li><div class="mono" data-en="Since 2023">Depuis 2023</div><h3 data-en="ESAIP · Engineering school">ESAIP · École d'ingénieurs</h3><p data-en="Integrated preparatory cycle, then engineering cycle specialising in Computer Science &amp;amp; Networks. Currently in Year 3 of 5.">Cycle préparatoire intégré, puis cycle ingénieur en spécialité Informatique et Réseaux. Actuellement en 3<sup>e</sup> année.</p></li>
       <li><div class="mono">2023</div><h3 data-en="French Baccalaureate STI2D · With honours">Baccalauréat STI2D · Mention Bien</h3><p data-en="Lycée Saint-Louis Sainte-Marie, Gignac-la-Nerthe, France.">Lycée Saint-Louis Sainte-Marie, Gignac-la-Nerthe.</p></li>
     </ol>
-    <a class="next" href="#cv"><span data-en="Next: my CV">Ensuite : mon CV</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
   </section>
 
   <section id="cv">
@@ -461,7 +462,6 @@
     <h2 data-en="My CV">Mon CV</h2>
     <p data-en="My background, skills and experience gathered in one PDF.">Mon parcours, mes compétences et mes expériences rassemblés dans un PDF.</p>
     <a class="btn cv-btn" href="CV%20Lacin%20Ada.pdf" download="CV Lacin Ada.pdf" data-en="↓ Download the PDF">↓ Télécharger le PDF</a>
-    <a class="next" href="#contact"><span data-en="Finally: get in touch">Enfin : me contacter</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
   </section>
 
   <section id="contact">
@@ -687,6 +687,16 @@
     document.getElementById('intro').addEventListener('click', out);
     addEventListener('keydown', out, { once: true });
   }
+
+  // Pastille « disponible » : cachée tant que l'accueil ou la section contact est à l'écran.
+  (() => {
+    const pill = document.getElementById('dispo'), seen = new Map();
+    const io = new IntersectionObserver(es => {
+      es.forEach(e => seen.set(e.target, e.isIntersecting));
+      pill.classList.toggle('show', ![...seen.values()].some(Boolean));
+    });
+    ['accueil', 'contact'].forEach(id => io.observe(document.getElementById(id)));
+  })();
 
   // Apparition au défilement, en léger décalé dans chaque groupe de cartes
   const items = document.querySelectorAll('section .mono, section h2, .card, .skill, .tl li, .gm, #cv p, #contact p, .bigmail');
