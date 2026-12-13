@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@1&family=Mrs+Saint+Delafield&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
   :root { --bg:radial-gradient(1200px 600px at 15% -10%, #fffdf8 0%, transparent 60%), radial-gradient(900px 500px at 100% 40%, #ece6dc 0%, transparent 70%), #f3efe7; --card:#fffdf9; --line:#e4ddd0; --txt:#1a1030; --mut:#544d6b; --acc:#c2185b; --acc2:#7a5600; --acc3:#2bb6ff;
     --shadow:0 1px 1px rgba(70,50,20,.05), 0 2px 4px rgba(70,50,20,.06), 0 10px 24px -8px rgba(70,50,20,.16), inset 0 1px 0 #fff;
@@ -128,6 +128,23 @@
   .dest b { grid-row:span 2; font:700 12px var(--mono); color:var(--acc); background:color-mix(in srgb, var(--acc) 12%, transparent); padding:6px 7px; border-radius:8px; }
   .dest span { font-weight:700; } .dest em { font:12px var(--mono); font-style:normal; color:var(--mut); }
   @media (prefers-reduced-motion:reduce) { .map .route, .map .pin-ring { animation:none; } }
+
+  /* Signature manuscrite : se trace au survol du nom */
+  h1 { position:relative; }
+  .sign { position:absolute; left:clamp(150px, 42%, 280px); bottom:-4px; width:min(250px, 48vw); height:auto; transform:rotate(-6deg); pointer-events:none; overflow:visible; }
+  .sign text { font:400 86px "Mrs Saint Delafield", cursive; fill:transparent; stroke:var(--acc); stroke-width:1.2; stroke-dasharray:1400; stroke-dashoffset:1400; opacity:0; transition:opacity .3s; }
+  h1:hover .sign text { opacity:1; animation:sign 1.8s ease-in-out forwards; }
+  @keyframes sign { 75% { fill:transparent; } to { stroke-dashoffset:0; fill:var(--acc); } }
+  @media (prefers-reduced-motion:reduce) { h1:hover .sign text { animation:none; stroke-dashoffset:0; fill:var(--acc); } }
+
+  /* Mode hacker (commande hack) : tout passe en vert sur noir avec une pluie de caractères */
+  #matrix { position:fixed; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; display:none; }
+  .hacker #matrix { display:block; }
+  .hacker body { background:#000; }
+  .hacker #net { display:none; }
+  .hacker :is(nav, main, footer, .dispo) { filter:grayscale(1) sepia(1) hue-rotate(75deg) saturate(4); }
+  .hacker main { animation:glitch .5s steps(2) 2; }
+  @keyframes glitch { 50% { transform:translateX(3px) skewX(-2deg); } }
 
   /* Apparition au défilement (classe ajoutée par le script, donc tout reste visible sans JavaScript) */
   .reveal { opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
@@ -305,13 +322,14 @@
     <ul class="lang-menu" id="lang-menu" role="menu" hidden><li role="none"><button role="menuitemradio" type="button" data-l="fr"><b>FR</b>Français</button></li><li role="none"><button role="menuitemradio" type="button" data-l="en"><b>EN</b>English</button></li></ul></span></div>
 </div><div class="progress" aria-hidden="true"></div></nav>
 <canvas id="net" aria-hidden="true"></canvas>
+<canvas id="matrix" aria-hidden="true"></canvas>
 <a class="dispo" id="dispo" href="#contact"><i aria-hidden="true"></i><span data-en="Open to an internship · &lt;b&gt;Contact me&lt;/b&gt;">Disponible pour un stage · <b>Me contacter</b></span></a>
 
 <main class="wrap">
   <header id="accueil">
     <div>
       <div class="mono" data-en="Engineering student · ESAIP">Élève ingénieur · ESAIP</div>
-      <h1>Lacin <em>Ada<i>.</i></em></h1>
+      <h1>Lacin <em>Ada<i>.</i></em><svg class="sign" viewBox="0 0 400 120" aria-hidden="true"><text x="10" y="82">Lacin Ada</text></svg></h1>
       <p data-en="Third-year engineering student at ESAIP, Aix-en-Provence, France. I am looking for a &lt;strong&gt;2-month internship abroad&lt;/strong&gt;.">Étudiant en 3<sup>e</sup> année d'école d'ingénieur à l'ESAIP, Aix-en-Provence. Je recherche un <strong>stage de 2 mois à l'étranger</strong>.</p>
       <a class="btn" href="#projets" data-en="See my projects">Voir mes projets</a>
       <a class="btn ghost cv-btn" href="CV%20Lacin%20Ada.pdf" download="CV Lacin Ada.pdf" data-en="Download my CV">Télécharger mon CV</a>
@@ -811,7 +829,7 @@
         [T('cours', 'courses'), T('mes cours', 'my courses')], ['contact', T('me contacter', 'contact me')],
         ['cv', T('télécharger mon CV', 'download my CV')], ['ls', T('lister le contenu', 'list contents')],
         ['ping', T('tester la connexion', 'test the connection')], ['en / fr', T('changer de langue', 'switch language')],
-        ['clear', T("effacer l'écran", 'clear the screen')], ['sudo', T('essaie pour voir', 'try it')],
+        ['hack', T('mode hacker', 'hacker mode')], ['clear', T("effacer l'écran", 'clear the screen')], ['sudo', T('essaie pour voir', 'try it')],
       ].map(([c, d]) => `<span class="t-cmd">${c}</span>${d}`),
       whoami: () => [T("Lacin Ada — élève ingénieur en 3<sup>e</sup> année à l'ESAIP (Informatique &amp; Réseaux).", 'Lacin Ada — third-year engineering student at ESAIP (Computer Science &amp; Networks).'),
         T('Basé à Marignane. Parle français, turc, anglais (C1) et allemand (B1).', 'Based in Marignane, France. Speaks French, Turkish, English (C1) and German (B1).')],
@@ -829,6 +847,7 @@
       cv: () => { const l = en() ? 'en' : 'fr'; return [`<a href="${CV[l][0]}" download="${CV[l][1]}">↓ ${CV[l][1].replace('.pdf', '')}.pdf</a>`]; },
       ls: () => [T('<span class="t-pr">projets/</span>  <span class="t-pr">competences/</span>  <span class="t-pr">cours/</span>  cv.pdf  contact.txt', '<span class="t-pr">projects/</span>  <span class="t-pr">skills/</span>  <span class="t-pr">courses/</span>  resume.pdf  contact.txt')],
       ping: () => ['PING lacin-ada: 56 data bytes', T('64 bytes from lacin-ada: icmp_seq=1 ttl=64 — réponse sous 24 h', '64 bytes from lacin-ada: icmp_seq=1 ttl=64 — reply within 24 h')],
+      hack: replay => { replay || hack(); return [T('Connexion au mainframe…', 'Connecting to the mainframe…'), `<span class="t-pr">${T('Accès root accordé ✔', 'Root access granted ✔')}</span>`, T('Mode hacker activé pendant 8 secondes.', 'Hacker mode on for 8 seconds.')]; },
       sudo: () => [`<span class="t-err">${T("Permission refusée. Mais j'aime l'audace 😉", 'Permission denied. But I like the boldness 😉')}</span>`],
       // changement de langue après l'affichage de la réponse, sinon le terminal rejoué l'afficherait deux fois
       en: replay => { replay || queueMicrotask(() => setLang('en')); return ['Language set to English.']; }, fr: replay => { replay || queueMicrotask(() => setLang('fr')); return ['Langue : français.']; },
@@ -856,6 +875,30 @@
       if (++quiz.i < QUIZ.length) return [...res, ...ask()];
       const sc = quiz.score; quiz = null;
       return [...res, `<b>Score : ${sc}/${QUIZ.length}</b> ${sc === QUIZ.length ? T('— parfait, on se croise en stage ? 😉', '— perfect, see you at the internship? 😉') : sc >= 3 ? T('— pas mal du tout !', '— not bad at all!') : T('— tape <b>quiz</b> pour réessayer.', '— type <b>quiz</b> to try again.')}`];
+    };
+    // Mode hacker : thème sombre forcé, filtre vert et pluie de caractères pendant 8 s, puis retour à la normale.
+    let hackTimer, rain;
+    const hack = () => {
+      const root = document.documentElement, cv = document.getElementById('matrix'), ctx = cv.getContext('2d');
+      if (!root.classList.contains('hacker')) root.dataset.before = root.dataset.theme;
+      root.dataset.theme = 'dark'; root.classList.add('hacker');
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !rain) {
+        cv.width = innerWidth; cv.height = innerHeight;
+        const cols = Array(Math.ceil(cv.width / 16)).fill(0);
+        rain = setInterval(() => {
+          ctx.fillStyle = 'rgba(0,0,0,.08)'; ctx.fillRect(0, 0, cv.width, cv.height);
+          ctx.fillStyle = '#00ff66'; ctx.font = '15px monospace';
+          cols.forEach((y, i) => {
+            ctx.fillText(String.fromCharCode(0x30a0 + Math.random() * 96), i * 16, y);
+            cols[i] = y > cv.height && Math.random() > .97 ? 0 : y + 16;
+          });
+        }, 50);
+      }
+      clearTimeout(hackTimer);
+      hackTimer = setTimeout(() => {
+        clearInterval(rain); rain = null; ctx.clearRect(0, 0, cv.width, cv.height);
+        root.classList.remove('hacker'); root.dataset.theme = root.dataset.before; themeLabel();
+      }, 8000);
     };
     const hist = []; let h = 0;
     document.getElementById('t-in').addEventListener('submit', e => {
