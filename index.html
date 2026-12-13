@@ -101,16 +101,33 @@
   @keyframes rise { from { opacity:0; transform:translateY(26px); } }
 
   /* Pastille fixe « disponible pour un stage » : visible hors de l'accueil et du contact */
-  .dispo { position:fixed; left:50%; bottom:22px; z-index:8; display:flex; align-items:center; gap:10px; max-width:calc(100% - 32px); padding:11px 20px; border-radius:40px; background:var(--txt); color:var(--card); font:500 15px "DM Sans", sans-serif; text-decoration:none; white-space:nowrap; box-shadow:0 12px 30px -8px rgba(20,10,40,.45);
+  .dispo { position:fixed; left:50%; bottom:22px; z-index:8; display:flex; align-items:center; gap:10px; max-width:calc(100% - 32px); padding:11px 20px; border-radius:40px; border:1px solid var(--line); background:var(--card); color:var(--txt); font:500 15px "DM Sans", sans-serif; text-decoration:none; white-space:nowrap; box-shadow:var(--shadow-up);
     transform:translate(-50%, 140%); opacity:0; visibility:hidden; transition:transform .45s cubic-bezier(.2,.8,.2,1), opacity .3s, visibility 0s .45s; }
   .dispo.show { transform:translate(-50%, 0); opacity:1; visibility:visible; transition-delay:0s; }
   .dispo.show:hover, .dispo.show:focus-visible { transform:translate(-50%, -3px); }
-  .dispo b { color:var(--acc3); }
+  .dispo b { color:var(--acc); }
   .dispo i { position:relative; width:9px; height:9px; border-radius:50%; background:#2bd96b; flex:none; }
   .dispo i::after { content:""; position:absolute; inset:0; border-radius:50%; background:#2bd96b; animation:ping 1.8s ease-out infinite; }
   @keyframes ping { to { transform:scale(2.8); opacity:0; } }
   @media (max-width:520px) { .dispo { font-size:14px; padding:10px 16px; } }
   @media (prefers-reduced-motion:reduce) { .dispo, .dispo.show { transition:none; } .dispo i::after { animation:none; } }
+
+  /* Carte du monde : pays visés pour le stage, reliés à Marignane */
+  .mob-intro { color:var(--mut); max-width:640px; margin:-18px 0 26px; }
+  .map { background:var(--card); border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow); padding:14px; overflow:hidden; }
+  .map:empty { display:none; }
+  .map svg { display:block; width:100%; height:auto; }
+  .map .land { fill:color-mix(in srgb, var(--mut) 22%, transparent); stroke:var(--card); stroke-width:.5; }
+  .map .target { fill:var(--acc); }
+  .map .route { fill:none; stroke:var(--acc); stroke-width:1; stroke-linecap:round; stroke-dasharray:3 4; animation:route 1.2s linear infinite; }
+  @keyframes route { to { stroke-dashoffset:-14; } }
+  .map .pin { fill:var(--acc3); } .map .pin-ring { fill:none; stroke:var(--acc3); stroke-width:1.5; animation:pinring 2s ease-out infinite; transform-box:fill-box; transform-origin:center; }
+  @keyframes pinring { from { transform:scale(.4); opacity:1; } to { transform:scale(2.4); opacity:0; } }
+  .dest { list-style:none; padding:0; margin:18px 0 0; display:grid; gap:10px; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); }
+  .dest li { display:grid; grid-template-columns:auto 1fr; column-gap:10px; align-items:center; padding:10px 14px; background:var(--card); border:1px solid var(--line); border-radius:12px; box-shadow:var(--shadow); }
+  .dest b { grid-row:span 2; font:700 12px var(--mono); color:var(--acc); background:color-mix(in srgb, var(--acc) 12%, transparent); padding:6px 7px; border-radius:8px; }
+  .dest span { font-weight:700; } .dest em { font:12px var(--mono); font-style:normal; color:var(--mut); }
+  @media (prefers-reduced-motion:reduce) { .map .route, .map .pin-ring { animation:none; } }
 
   /* Apparition au défilement (classe ajoutée par le script, donc tout reste visible sans JavaScript) */
   .reveal { opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
@@ -457,6 +474,21 @@
     </ol>
   </section>
 
+  <section id="mobilite">
+    <div class="mono" data-en="Internship abroad">Stage à l'étranger</div>
+    <h2 data-en="Where I would like to go">Où j'aimerais partir</h2>
+    <p class="mob-intro" data-en="A 2-month internship abroad, from Marignane. These countries match the languages I speak, but I am open to other destinations.">Un stage de 2 mois à l'étranger, au départ de Marignane. Ces pays correspondent aux langues que je parle, mais je reste ouvert à d'autres destinations.</p>
+    <div class="map" id="map" aria-hidden="true"></div>
+    <ul class="dest">
+      <li><b>UK</b><span data-en="United Kingdom">Royaume-Uni</span><em data-en="English C1">Anglais C1</em></li>
+      <li><b>IE</b><span data-en="Ireland">Irlande</span><em data-en="English C1">Anglais C1</em></li>
+      <li><b>CA</b><span>Canada</span><em data-en="English C1 · French">Anglais C1 · Français</em></li>
+      <li><b>DE</b><span data-en="Germany">Allemagne</span><em data-en="German B1">Allemand B1</em></li>
+      <li><b>CH</b><span data-en="Switzerland">Suisse</span><em data-en="German B1 · French">Allemand B1 · Français</em></li>
+      <li><b>TR</b><span data-en="Turkey">Turquie</span><em data-en="Turkish (native)">Turc (langue natale)</em></li>
+    </ul>
+  </section>
+
   <section id="cv">
     <div class="mono" data-en="On one page">En une page</div>
     <h2 data-en="My CV">Mon CV</h2>
@@ -696,6 +728,38 @@
       pill.classList.toggle('show', ![...seen.values()].some(Boolean));
     });
     ['accueil', 'contact'].forEach(id => io.observe(document.getElementById(id)));
+  })();
+
+  // Carte du monde (données Natural Earth via world-atlas) ; si le chargement échoue, la liste des pays suffit.
+  (async () => {
+    const box = document.getElementById('map');
+    const W = 1000, N = 84;
+    const xy = ([lon, lat]) => [((lon + 180) / 360 * W).toFixed(1), ((N - lat) / 360 * W).toFixed(1)];
+    // codes ISO numériques des pays visés, et un point d'arrivée pour chaque trajet
+    const TARGETS = { 826: [-0.1, 51.5], 372: [-6.3, 53.3], 124: [-73.6, 45.5], 276: [13.4, 52.5], 756: [8.5, 47.4], 792: [29, 41] };
+    const HOME = [5.2, 43.4]; // Marignane
+    try {
+      const topo = await (await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json')).json();
+      const { scale: [kx, ky], translate: [tx, ty] } = topo.transform;
+      const arcs = topo.arcs.map(a => { let x = 0, y = 0; return a.map(([dx, dy]) => [(x += dx) * kx + tx, (y += dy) * ky + ty]); });
+      const ring = r => r.flatMap((i, k) => { const p = i < 0 ? [...arcs[~i]].reverse() : arcs[i]; return k ? p.slice(1) : p; });
+      const path = rings => rings.map(r => 'M' + ring(r).map(p => xy(p).join(',')).join('L') + 'Z').join('');
+      let land = '';
+      for (const g of topo.objects.countries.geometries) {
+        if (g.id === '010' || !g.arcs) continue; // Antarctique
+        const d = g.type === 'Polygon' ? path(g.arcs) : g.arcs.map(path).join('');
+        const id = +g.id;
+        land += `<path class="land${TARGETS[id] ? ' target' : ''}" d="${d}"/>`;
+      }
+      const [hx, hy] = xy(HOME);
+      const routes = Object.values(TARGETS).map(t => {
+        const [x, y] = xy(t), mx = (+hx + +x) / 2, my = Math.min(hy, y) - Math.abs(x - hx) * .25 - 12;
+        return `<path class="route" d="M${hx},${hy}Q${mx.toFixed(1)},${my.toFixed(1)} ${x},${y}"/><circle class="pin" cx="${x}" cy="${y}" r="2"/>`;
+      }).join('');
+      // cadrage de l'Amérique du Nord à la Turquie (lon -130 à 50, lat 72 à 15), là où sont les pays visés
+      const [x0, y0] = xy([-130, 72]), [x1, y1] = xy([50, 15]);
+      box.innerHTML = `<svg viewBox="${x0} ${y0} ${x1 - x0} ${y1 - y0}">${land}${routes}<circle class="pin-ring" cx="${hx}" cy="${hy}" r="4"/><circle class="pin" cx="${hx}" cy="${hy}" r="2.6"/></svg>`;
+    } catch { box.remove(); }
   })();
 
   // Apparition au défilement, en léger décalé dans chaque groupe de cartes
