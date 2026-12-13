@@ -53,23 +53,15 @@
   @keyframes caret { 0% { opacity:1; } 50% { opacity:0; } }
   @keyframes caret2 { 0% { opacity:1; } 50% { opacity:0; } }
   /* Curseur : rond rose qui suit la souris avec un léger retard (ordinateur seulement) */
-  #cursor, #cursor-dot { position:fixed; left:0; top:0; z-index:20; pointer-events:none; opacity:0; border-radius:50%; }
-  #cursor { width:34px; height:34px; margin:-17px 0 0 -17px; border:1.5px solid var(--acc); display:grid; place-items:center; color:#fff; font:700 11px var(--mono); white-space:nowrap; transition:width .25s, height .25s, margin .25s, background .25s, border-color .25s, opacity .3s; }
-  #cursor-dot { width:6px; height:6px; margin:-3px 0 0 -3px; background:var(--acc); transition:opacity .2s, transform .1s; }
-  .cur-on #cursor { opacity:.9; } .cur-on #cursor-dot { opacity:1; }
-  .cur-link #cursor { width:52px; height:52px; margin:-26px 0 0 -26px; background:color-mix(in srgb, var(--acc) 14%, transparent); }
-  .cur-link #cursor-dot { opacity:0; }
-  .cur-card #cursor { width:84px; height:84px; margin:-42px 0 0 -42px; background:var(--acc); border-color:var(--acc); }
-  .cur-card #cursor-dot { opacity:0; }
-  .cur-text #cursor, .cur-text #cursor-dot { opacity:0; }
-  .cur-down #cursor { width:24px; height:24px; margin:-12px 0 0 -12px; }
+  #cursor-dot { position:fixed; left:0; top:0; z-index:20; pointer-events:none; opacity:0; border-radius:50%; width:8px; height:8px; margin:-4px 0 0 -4px; background:var(--acc); transition:opacity .2s, width .2s, height .2s, margin .2s; }
+  .cur-on #cursor-dot { opacity:1; }
+  .cur-link #cursor-dot { width:14px; height:14px; margin:-7px 0 0 -7px; }
+  .cur-text #cursor-dot { opacity:0; }
   html.cur-ready, html.cur-ready :is(a, button, summary, label, [role=button]) { cursor:none; }
   html.cur-ready :is(input, textarea, select, [contenteditable], .t-body) { cursor:text; } html.cur-ready .t-body a { cursor:pointer; }
-  @media (hover:none), (pointer:coarse), (prefers-reduced-motion:reduce) { #cursor, #cursor-dot { display:none; } }
-  /* Cartes de projets inclinées en 3D avec reflet de lumière */
+  @media (hover:none), (pointer:coarse), (prefers-reduced-motion:reduce) { #cursor-dot { display:none; } }
+  /* Cartes de projets inclinées en 3D */
   .card { position:relative; transform-style:preserve-3d; will-change:transform; }
-  .card::after { content:""; position:absolute; inset:0; z-index:3; border-radius:inherit; pointer-events:none; opacity:0; transition:opacity .3s; background:radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.22), transparent 45%); }
-  .card.tilt::after { opacity:1; }
   .card.tilt { transition:box-shadow .25s; }
   /* Boutons aimantés */
   .mag { transition:transform .25s cubic-bezier(.2,.8,.2,1); }
@@ -384,7 +376,7 @@
 <canvas id="net" aria-hidden="true"></canvas>
 <canvas id="matrix" aria-hidden="true"></canvas>
 <canvas id="season" aria-hidden="true"></canvas>
-<div id="cursor" aria-hidden="true"></div><div id="cursor-dot" aria-hidden="true"></div>
+<div id="cursor-dot" aria-hidden="true"></div>
 <a class="dispo" id="dispo" href="#contact"><i aria-hidden="true"></i><span data-en="Open to an internship · &lt;b&gt;Contact me&lt;/b&gt;">Disponible pour un stage · <b>Me contacter</b></span></a>
 
 <main class="wrap">
@@ -963,32 +955,20 @@
   rushBox.addEventListener('click', e => { if (e.target === rushBox || e.target.closest('[data-close]')) rushBox.close(); });
   document.addEventListener('langchange', () => rushBox.querySelector('.rush-x').setAttribute('aria-label', document.documentElement.lang === 'en' ? 'Close' : 'Fermer'));
 
-  // Curseur : point exact + anneau qui suit avec retard ; il grossit sur les liens, affiche « Aperçu » sur les projets
-  // et s'efface dans les champs de texte. Sur ordinateur seulement. Avec ça : cartes 3D et boutons aimantés.
+  // Curseur : un point rose à la place de la flèche, qui grossit sur ce qui se clique (ordinateur seulement).
+  // Le même test active aussi les cartes 3D et les boutons aimantés.
   const finePointer = matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
   (() => {
     if (!finePointer) return;
-    const root = document.documentElement, ring = document.getElementById('cursor'), dot = document.getElementById('cursor-dot');
-    let x = -100, y = -100, rx = -100, ry = -100, run = false;
-    const loop = () => {
-      rx += (x - rx) * .18; ry += (y - ry) * .18;
-      ring.style.transform = `translate(${rx}px, ${ry}px)`;
-      run = Math.abs(x - rx) + Math.abs(y - ry) > .2;
-      if (run) requestAnimationFrame(loop);
-    };
+    const root = document.documentElement, dot = document.getElementById('cursor-dot');
     root.classList.add('cur-ready');
     addEventListener('pointermove', e => {
-      x = e.clientX; y = e.clientY; dot.style.transform = `translate(${x}px, ${y}px)`;
-      const t = e.target.closest ? e.target : document.body, card = t.closest('.card:has(video)');
+      dot.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+      const t = e.target.closest ? e.target : document.body;
       root.classList.add('cur-on');
       root.classList.toggle('cur-text', !!t.closest('input, textarea, [contenteditable], .t-body'));
-      root.classList.toggle('cur-card', !!card && !t.closest('a, button, summary'));
-      root.classList.toggle('cur-link', !card && !!t.closest('a, button, summary, label, [role=button]') || !!card && !!t.closest('a, button, summary'));
-      ring.textContent = root.classList.contains('cur-card') ? (root.lang === 'en' ? '▶ Preview' : '▶ Aperçu') : '';
-      if (!run) { run = true; requestAnimationFrame(loop); }
+      root.classList.toggle('cur-link', !!t.closest('a, button, summary, label, [role=button]'));
     }, { passive: true });
-    addEventListener('pointerdown', () => root.classList.add('cur-down'));
-    addEventListener('pointerup', () => root.classList.remove('cur-down'));
     document.addEventListener('pointerleave', () => root.classList.remove('cur-on'));
   })();
 
@@ -1006,7 +986,6 @@
       const r = card.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
       card.classList.add('tilt');
       card.style.transform = `perspective(900px) rotateX(${(.5 - py) * 8}deg) rotateY(${(px - .5) * 8}deg) translateY(-4px)`;
-      card.style.setProperty('--mx', px * 100 + '%'); card.style.setProperty('--my', py * 100 + '%');
     });
     card.addEventListener('pointerleave', () => { card.classList.remove('tilt'); card.style.transform = ''; });
   });
