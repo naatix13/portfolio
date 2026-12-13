@@ -333,7 +333,7 @@
   école: <span class="s">"ESAIP · ING 3"</span>,
   dispo: <span class="k">true</span>
 };</pre>
-      <div class="t-dim" data-en="Type &lt;b&gt;help&lt;/b&gt; to see the commands. Try it 👇">Tape <b>help</b> pour voir les commandes. Essaie 👇</div>
+      <div class="t-dim" data-en="Type &lt;b&gt;help&lt;/b&gt; to see the commands, or &lt;b&gt;quiz&lt;/b&gt; to test yourself in cybersecurity 👇">Tape <b>help</b> pour voir les commandes, ou <b>quiz</b> pour te tester en cyber 👇</div>
       <div class="t-out" id="t-out" aria-live="polite"></div>
       <form class="t-in" id="t-in"><label class="t-pr" for="t-cmd">lacin@esaip:~$</label><input id="t-cmd" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send"></form>
       </div>
@@ -805,12 +805,13 @@
     const go = (id, fr, e) => `<a href="#${id}">→ ${T(fr, e)}</a>`;
     const CMDS = {
       help: () => [
+        ['quiz', T('5 questions de cyber', '5 cybersecurity questions')],
         ['whoami', T('qui je suis', 'who I am')], [T('stage', 'internship'), T('ce que je recherche', 'what I am looking for')],
         ['skills', T('mes compétences', 'my skills')], [T('projets', 'projects'), T('mes projets', 'my projects')],
         [T('cours', 'courses'), T('mes cours', 'my courses')], ['contact', T('me contacter', 'contact me')],
         ['cv', T('télécharger mon CV', 'download my CV')], ['ls', T('lister le contenu', 'list contents')],
         ['ping', T('tester la connexion', 'test the connection')], ['en / fr', T('changer de langue', 'switch language')],
-        ['quiz', T('5 questions de cyber', '5 cybersecurity questions')], ['clear', T("effacer l'écran", 'clear the screen')], ['sudo', T('essaie pour voir', 'try it')],
+        ['clear', T("effacer l'écran", 'clear the screen')], ['sudo', T('essaie pour voir', 'try it')],
       ].map(([c, d]) => `<span class="t-cmd">${c}</span>${d}`),
       whoami: () => [T("Lacin Ada — élève ingénieur en 3<sup>e</sup> année à l'ESAIP (Informatique &amp; Réseaux).", 'Lacin Ada — third-year engineering student at ESAIP (Computer Science &amp; Networks).'),
         T('Basé à Marignane. Parle français, turc, anglais (C1) et allemand (B1).', 'Based in Marignane, France. Speaks French, Turkish, English (C1) and German (B1).')],
