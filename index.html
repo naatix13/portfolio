@@ -53,10 +53,26 @@
   @keyframes caret { 0% { opacity:1; } 50% { opacity:0; } }
   @keyframes caret2 { 0% { opacity:1; } 50% { opacity:0; } }
   /* Curseur : rond rose qui suit la souris avec un léger retard (ordinateur seulement) */
-  #cursor { position:fixed; left:0; top:0; z-index:20; width:28px; height:28px; margin:-14px 0 0 -14px; border-radius:50%; border:2px solid var(--acc); pointer-events:none; opacity:0; transition:width .2s, height .2s, margin .2s, background .2s, opacity .3s; }
-  #cursor.on { opacity:.8; }
-  #cursor.big { width:48px; height:48px; margin:-24px 0 0 -24px; background:color-mix(in srgb, var(--acc) 15%, transparent); }
-  @media (hover:none), (pointer:coarse), (prefers-reduced-motion:reduce) { #cursor { display:none; } }
+  #cursor, #cursor-dot { position:fixed; left:0; top:0; z-index:20; pointer-events:none; opacity:0; border-radius:50%; }
+  #cursor { width:34px; height:34px; margin:-17px 0 0 -17px; border:1.5px solid var(--acc); display:grid; place-items:center; color:#fff; font:700 11px var(--mono); white-space:nowrap; transition:width .25s, height .25s, margin .25s, background .25s, border-color .25s, opacity .3s; }
+  #cursor-dot { width:6px; height:6px; margin:-3px 0 0 -3px; background:var(--acc); transition:opacity .2s, transform .1s; }
+  .cur-on #cursor { opacity:.9; } .cur-on #cursor-dot { opacity:1; }
+  .cur-link #cursor { width:52px; height:52px; margin:-26px 0 0 -26px; background:color-mix(in srgb, var(--acc) 14%, transparent); }
+  .cur-link #cursor-dot { opacity:0; }
+  .cur-card #cursor { width:84px; height:84px; margin:-42px 0 0 -42px; background:var(--acc); border-color:var(--acc); }
+  .cur-card #cursor-dot { opacity:0; }
+  .cur-text #cursor, .cur-text #cursor-dot { opacity:0; }
+  .cur-down #cursor { width:24px; height:24px; margin:-12px 0 0 -12px; }
+  html.cur-ready, html.cur-ready :is(a, button, summary, label, [role=button]) { cursor:none; }
+  html.cur-ready :is(input, textarea, select, [contenteditable], .t-body) { cursor:text; } html.cur-ready .t-body a { cursor:pointer; }
+  @media (hover:none), (pointer:coarse), (prefers-reduced-motion:reduce) { #cursor, #cursor-dot { display:none; } }
+  /* Cartes de projets inclinées en 3D avec reflet de lumière */
+  .card { position:relative; transform-style:preserve-3d; will-change:transform; }
+  .card::after { content:""; position:absolute; inset:0; z-index:3; border-radius:inherit; pointer-events:none; opacity:0; transition:opacity .3s; background:radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.22), transparent 45%); }
+  .card.tilt::after { opacity:1; }
+  .card.tilt { transition:box-shadow .25s; }
+  /* Boutons aimantés */
+  .mag { transition:transform .25s cubic-bezier(.2,.8,.2,1); }
   @media (prefers-reduced-motion:reduce) { .progress::after, .logo span:first-child i, .logo span:first-child::after { animation:none !important; } }
   /* Mode recruteur pressé */
   .rush { display:block; margin-top:18px; padding:0; border:0; background:none; color:var(--acc); font:500 14px var(--mono); cursor:pointer; text-align:left; }
@@ -368,7 +384,7 @@
 <canvas id="net" aria-hidden="true"></canvas>
 <canvas id="matrix" aria-hidden="true"></canvas>
 <canvas id="season" aria-hidden="true"></canvas>
-<div id="cursor" aria-hidden="true"></div>
+<div id="cursor" aria-hidden="true"></div><div id="cursor-dot" aria-hidden="true"></div>
 <a class="dispo" id="dispo" href="#contact"><i aria-hidden="true"></i><span data-en="Open to an internship · &lt;b&gt;Contact me&lt;/b&gt;">Disponible pour un stage · <b>Me contacter</b></span></a>
 
 <main class="wrap">
@@ -423,7 +439,7 @@
     <h2 data-en="Selected projects">Projets sélectionnés</h2>
     <div class="grid">
       <article class="card">
-        <div class="vis vis-resto" aria-hidden="true"><img class="shot" src="captures/resto.jpg" alt="" loading="lazy" width="960" height="600"><svg viewBox="0 0 120 100" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round">
+        <div class="vis vis-resto" aria-hidden="true"><video class="shot" src="captures/resto.webm" poster="captures/resto.jpg" muted loop playsinline preload="none" width="960" height="600"></video><svg viewBox="0 0 120 100" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round">
           <path class="steam" d="M48 34c-6-6 6-10 0-18"/><path class="steam d2" d="M60 34c-6-6 6-10 0-18"/><path class="steam d3" d="M72 34c-6-6 6-10 0-18"/>
           <path d="M24 50h72a36 30 0 0 1-72 0z" fill="#fff"/><path d="M44 92h32"/></svg></div>
         <div class="body">
@@ -436,7 +452,7 @@
         </div>
       </article>
       <article class="card">
-        <div class="vis vis-budget" aria-hidden="true"><img class="shot" src="captures/budget.jpg" alt="" loading="lazy" width="960" height="600"><svg viewBox="0 0 120 100" stroke="#fff" stroke-width="4" stroke-linejoin="round">
+        <div class="vis vis-budget" aria-hidden="true"><video class="shot" src="captures/budget.webm" poster="captures/budget.jpg" muted loop playsinline preload="none" width="960" height="600"></video><svg viewBox="0 0 120 100" stroke="#fff" stroke-width="4" stroke-linejoin="round">
           <rect x="26" y="44" width="68" height="46" rx="6" fill="none"/>
           <g class="coin"><circle cx="60" cy="36" r="13" fill="#ffd60a" stroke="none"/><text x="60" y="42" text-anchor="middle" font-size="16" font-weight="700" fill="#7a5600" stroke="none" font-family="Space Grotesk, sans-serif">€</text></g>
           <path d="M26 56l34 22 34-22v28a6 6 0 0 1-6 6H32a6 6 0 0 1-6-6z" fill="#14b9a0"/></svg></div>
@@ -450,7 +466,7 @@
         </div>
       </article>
       <article class="card">
-        <div class="vis vis-qr" aria-hidden="true"><img class="shot" src="captures/qr.jpg" alt="" loading="lazy" width="960" height="600"><svg viewBox="0 0 120 100" fill="#fff">
+        <div class="vis vis-qr" aria-hidden="true"><video class="shot" src="captures/qr.webm" poster="captures/qr.jpg" muted loop playsinline preload="none" width="960" height="600"></video><svg viewBox="0 0 120 100" fill="#fff">
           <g fill="none" stroke="#fff" stroke-width="5"><rect x="27" y="12" width="20" height="20" rx="3"/><rect x="73" y="12" width="20" height="20" rx="3"/><rect x="27" y="58" width="20" height="20" rx="3"/></g>
           <rect x="34" y="19" width="6" height="6"/><rect x="80" y="19" width="6" height="6"/><rect x="34" y="65" width="6" height="6"/>
           <rect x="55" y="12" width="8" height="8"/><rect x="55" y="28" width="8" height="8"/><rect x="55" y="44" width="8" height="8"/><rect x="71" y="44" width="8" height="8"/><rect x="85" y="44" width="8" height="8"/><rect x="63" y="60" width="8" height="8"/><rect x="79" y="60" width="8" height="8"/><rect x="55" y="74" width="8" height="8"/><rect x="85" y="74" width="8" height="8"/><rect x="27" y="44" width="8" height="8"/><rect x="41" y="44" width="8" height="8"/>
@@ -947,15 +963,63 @@
   rushBox.addEventListener('click', e => { if (e.target === rushBox || e.target.closest('[data-close]')) rushBox.close(); });
   document.addEventListener('langchange', () => rushBox.querySelector('.rush-x').setAttribute('aria-label', document.documentElement.lang === 'en' ? 'Close' : 'Fermer'));
 
-  // Curseur qui suit la souris avec retard et grossit sur ce qui se clique.
+  // Curseur : point exact + anneau qui suit avec retard ; il grossit sur les liens, affiche « Aperçu » sur les projets
+  // et s'efface dans les champs de texte. Sur ordinateur seulement. Avec ça : cartes 3D et boutons aimantés.
+  const finePointer = matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
   (() => {
-    const c = document.getElementById('cursor');
-    if (!matchMedia('(hover:hover) and (pointer:fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let x = 0, y = 0, cx = 0, cy = 0, run = false;
-    const loop = () => { cx += (x - cx) * .2; cy += (y - cy) * .2; c.style.transform = `translate(${cx}px, ${cy}px)`; run = Math.abs(x - cx) + Math.abs(y - cy) > .3; if (run) requestAnimationFrame(loop); };
-    addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; c.classList.add('on'); c.classList.toggle('big', !!e.target.closest('a, button, input, summary, [role=button]')); if (!run) { run = true; requestAnimationFrame(loop); } }, { passive: true });
-    document.addEventListener('pointerleave', () => c.classList.remove('on'));
+    if (!finePointer) return;
+    const root = document.documentElement, ring = document.getElementById('cursor'), dot = document.getElementById('cursor-dot');
+    let x = -100, y = -100, rx = -100, ry = -100, run = false;
+    const loop = () => {
+      rx += (x - rx) * .18; ry += (y - ry) * .18;
+      ring.style.transform = `translate(${rx}px, ${ry}px)`;
+      run = Math.abs(x - rx) + Math.abs(y - ry) > .2;
+      if (run) requestAnimationFrame(loop);
+    };
+    root.classList.add('cur-ready');
+    addEventListener('pointermove', e => {
+      x = e.clientX; y = e.clientY; dot.style.transform = `translate(${x}px, ${y}px)`;
+      const t = e.target.closest ? e.target : document.body, card = t.closest('.card:has(video)');
+      root.classList.add('cur-on');
+      root.classList.toggle('cur-text', !!t.closest('input, textarea, [contenteditable], .t-body'));
+      root.classList.toggle('cur-card', !!card && !t.closest('a, button, summary'));
+      root.classList.toggle('cur-link', !card && !!t.closest('a, button, summary, label, [role=button]') || !!card && !!t.closest('a, button, summary'));
+      ring.textContent = root.classList.contains('cur-card') ? (root.lang === 'en' ? '▶ Preview' : '▶ Aperçu') : '';
+      if (!run) { run = true; requestAnimationFrame(loop); }
+    }, { passive: true });
+    addEventListener('pointerdown', () => root.classList.add('cur-down'));
+    addEventListener('pointerup', () => root.classList.remove('cur-down'));
+    document.addEventListener('pointerleave', () => root.classList.remove('cur-on'));
   })();
+
+  // Projets : la vidéo se lance au survol (ou au focus clavier) et revient au début quand on part.
+  document.querySelectorAll('.card').forEach(card => {
+    const v = card.querySelector('video');
+    if (v) {
+      const play = () => { v.play().catch(() => {}); }, stop = () => { v.pause(); v.currentTime = 0; };
+      card.addEventListener('pointerenter', play); card.addEventListener('focusin', play);
+      card.addEventListener('pointerleave', stop); card.addEventListener('focusout', e => { if (!card.contains(e.relatedTarget)) stop(); });
+    }
+    if (!finePointer) return;
+    // Inclinaison 3D selon la position de la souris (8° maximum).
+    card.addEventListener('pointermove', e => {
+      const r = card.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+      card.classList.add('tilt');
+      card.style.transform = `perspective(900px) rotateX(${(.5 - py) * 8}deg) rotateY(${(px - .5) * 8}deg) translateY(-4px)`;
+      card.style.setProperty('--mx', px * 100 + '%'); card.style.setProperty('--my', py * 100 + '%');
+    });
+    card.addEventListener('pointerleave', () => { card.classList.remove('tilt'); card.style.transform = ''; });
+  });
+
+  // Boutons aimantés : ils suivent un peu la souris quand elle passe dessus.
+  if (finePointer) document.querySelectorAll('.btn, .lang').forEach(b => {
+    b.classList.add('mag');
+    b.addEventListener('pointermove', e => {
+      const r = b.getBoundingClientRect();
+      b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .3}px, ${(e.clientY - r.top - r.height / 2) * .4}px)`;
+    });
+    b.addEventListener('pointerleave', () => { b.style.transform = ''; });
+  });
 
   // Lien du menu actif + barre de progression de lecture
   const links = [...document.querySelectorAll('nav .links a')];
