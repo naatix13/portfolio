@@ -177,6 +177,7 @@
   .t-out a { color:#ffd60a; text-decoration:none; border-bottom:1px dashed rgba(255,214,10,.5); }
   .t-out a:hover { border-bottom-style:solid; }
   .t-out .t-cmd { color:#ffd60a; display:inline-block; min-width:110px; }
+  .t-out .t-opt { min-width:28px; }
   .t-out > div { margin-top:2px; } .t-out > .t-echo { margin-top:10px; }
   .t-in { display:flex; gap:8px; margin-top:10px; }
   .t-in input { flex:1; min-width:0; background:none; border:0; outline:none; font:inherit; color:#fff; caret-color:#ffd60a; padding:0; }
@@ -809,7 +810,7 @@
         [T('cours', 'courses'), T('mes cours', 'my courses')], ['contact', T('me contacter', 'contact me')],
         ['cv', T('télécharger mon CV', 'download my CV')], ['ls', T('lister le contenu', 'list contents')],
         ['ping', T('tester la connexion', 'test the connection')], ['en / fr', T('changer de langue', 'switch language')],
-        ['clear', T("effacer l'écran", 'clear the screen')], ['sudo', T('essaie pour voir', 'try it')],
+        ['quiz', T('5 questions de cyber', '5 cybersecurity questions')], ['clear', T("effacer l'écran", 'clear the screen')], ['sudo', T('essaie pour voir', 'try it')],
       ].map(([c, d]) => `<span class="t-cmd">${c}</span>${d}`),
       whoami: () => [T("Lacin Ada — élève ingénieur en 3<sup>e</sup> année à l'ESAIP (Informatique &amp; Réseaux).", 'Lacin Ada — third-year engineering student at ESAIP (Computer Science &amp; Networks).'),
         T('Basé à Marignane. Parle français, turc, anglais (C1) et allemand (B1).', 'Based in Marignane, France. Speaks French, Turkish, English (C1) and German (B1).')],
@@ -832,6 +833,29 @@
       en: replay => { replay || queueMicrotask(() => setLang('en')); return ['Language set to English.']; }, fr: replay => { replay || queueMicrotask(() => setLang('fr')); return ['Langue : français.']; },
     };
     Object.assign(CMDS, { aide: CMDS.help, competences: CMDS.skills, 'compétences': CMDS.skills, projects: CMDS.projets, courses: CMDS.cours, internship: CMDS.stage, recherche: CMDS.stage, resume: CMDS.cv });
+    // Quiz cyber : chaque question a trois choix, la bonne réponse est l'index (0 = a).
+    const QUIZ = [
+      [['Quel port utilise SSH ?', 'Which port does SSH use?'], [['21', '21'], ['22', '22'], ['80', '80']], 1],
+      [['Que veut dire le « S » de HTTPS ?', 'What does the "S" in HTTPS stand for?'], [['Secure', 'Secure'], ['Simple', 'Simple'], ['Server', 'Server']], 0],
+      [['Un faux mail de ta banque qui demande ton mot de passe, c\'est du…', 'A fake e-mail from your bank asking for your password is…'], [['spam', 'spam'], ['phishing', 'phishing'], ['DDoS', 'DDoS']], 1],
+      [['Quel mot de passe est le plus solide ?', 'Which password is the strongest?'], [['azerty123', 'qwerty123'], ['Lacin2005', 'Lacin2005'], ['Cafe-Velo-Lune-42!', 'Coffee-Bike-Moon-42!']], 2],
+      [['À quoi sert un pare-feu ?', 'What does a firewall do?'], [['filtrer le trafic réseau', 'filter network traffic'], ['accélérer internet', 'speed up the internet'], ['supprimer les virus', 'remove viruses']], 0],
+    ];
+    let quiz = null;
+    const ask = () => { const [q, opts] = QUIZ[quiz.i]; return [`<b>${quiz.i + 1}/${QUIZ.length}</b> ${T(...q)}`, ...opts.map((o, k) => `<span class="t-cmd t-opt">${'abc'[k]})</span>${T(...o)}`)]; };
+    CMDS.quiz = () => { quiz = { i: 0, score: 0 }; return [T('Quiz cyber : réponds par <b>a</b>, <b>b</b> ou <b>c</b> (<b>stop</b> pour quitter).', 'Cyber quiz: answer with <b>a</b>, <b>b</b> or <b>c</b> (<b>stop</b> to quit).'), ...ask()]; };
+    const answer = raw => {
+      const a = raw.toLowerCase();
+      if (a === 'stop' || a === 'exit') { quiz = null; return [T('Quiz arrêté.', 'Quiz stopped.')]; }
+      const k = 'abc'.indexOf(a);
+      if (k < 0 || a.length !== 1) return [`<span class="t-dim">${T('Réponds par a, b ou c.', 'Answer with a, b or c.')}</span>`];
+      const [, opts, good] = QUIZ[quiz.i], res = [];
+      if (k === good) { quiz.score++; res.push(`<span class="t-pr">✔ ${T('Bonne réponse !', 'Correct!')}</span>`); }
+      else res.push(`<span class="t-err">✘ ${T('Non', 'No')} — ${T('c\'était', 'it was')} ${'abc'[good]}) ${T(...opts[good])}</span>`);
+      if (++quiz.i < QUIZ.length) return [...res, ...ask()];
+      const sc = quiz.score; quiz = null;
+      return [...res, `<b>Score : ${sc}/${QUIZ.length}</b> ${sc === QUIZ.length ? T('— parfait, on se croise en stage ? 😉', '— perfect, see you at the internship? 😉') : sc >= 3 ? T('— pas mal du tout !', '— not bad at all!') : T('— tape <b>quiz</b> pour réessayer.', '— type <b>quiz</b> to try again.')}`];
+    };
     const hist = []; let h = 0;
     document.getElementById('t-in').addEventListener('submit', e => {
       e.preventDefault();
@@ -847,11 +871,12 @@
       if (name === 'clear') { out.innerHTML = ''; shown = []; return; }
       if (!replay) shown.push(raw);
       line(`<span class="t-pr">lacin@esaip:~$</span> ${raw.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])}`, 't-echo');
+      if (quiz) { answer(raw).forEach(t => line(t)); body.scrollTop = body.scrollHeight; return; }
       const run = CMDS[name];
       (run ? run(replay) : [`<span class="t-err">${T('commande introuvable', 'command not found')} : ${name.replace(/[^\w\-À-ÿ]/g, '')}</span> — ${T('tape', 'type')} <b>help</b>`]).forEach(t => line(t));
       body.scrollTop = body.scrollHeight;
     };
-    document.addEventListener('langchange', () => { out.innerHTML = ''; shown.forEach(r => exec(r, true)); });
+    document.addEventListener('langchange', () => { out.innerHTML = ''; quiz = null; shown.forEach(r => exec(r, true)); });
     input.addEventListener('keydown', e => {
       if (e.key === 'ArrowUp' && h > 0) { input.value = hist[--h]; e.preventDefault(); }
       if (e.key === 'ArrowDown') { h = Math.min(h + 1, hist.length); input.value = hist[h] || ''; e.preventDefault(); }
