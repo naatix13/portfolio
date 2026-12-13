@@ -84,17 +84,17 @@
     -webkit-mask-image:linear-gradient(#000 55%, transparent); mask-image:linear-gradient(#000 55%, transparent); }
   main { position:relative; z-index:1; }
 
-  /* Animation d'entrée : écran terminal qui tape une commande, puis se lève sur l'accueil */
+  /* Animation d'entrée : écran aux couleurs du thème (clair ou sombre) qui tape une commande, puis se lève sur l'accueil */
   #intro { display:none; }
   .intro body { overflow:hidden; }
-  .intro #intro { display:grid; place-items:center; position:fixed; inset:0; z-index:100; background:#0e0b16; cursor:pointer; clip-path:inset(0 0 0 0); }
+  .intro #intro { display:grid; place-items:center; position:fixed; inset:0; z-index:100; background:var(--bg); cursor:pointer; clip-path:inset(0 0 0 0); }
   .intro-out #intro { clip-path:inset(0 0 100% 0); transition:clip-path .75s cubic-bezier(.75,0,.2,1); }
   #intro .box { display:flex; flex-direction:column; align-items:center; gap:22px; }
-  #intro .badge { font:700 40px var(--mono); color:#fff; background:#c2185b; padding:10px 16px; border-radius:14px; box-shadow:0 10px 40px -6px rgba(255,90,138,.6); animation:pop .6s cubic-bezier(.3,1.6,.5,1) both; }
+  #intro .badge { font:700 40px var(--mono); color:#fff; background:var(--acc); padding:10px 16px; border-radius:14px; box-shadow:0 10px 40px -6px rgba(255,90,138,.6); animation:pop .6s cubic-bezier(.3,1.6,.5,1) both; }
   @keyframes pop { from { transform:scale(.3) rotate(-12deg); opacity:0; } }
-  #intro .cmd { font:15px var(--mono); color:#c9d1cf; min-height:1.6em; }
-  #intro .cmd b { color:#3ddcff; font-weight:400; }
-  #intro .cmd i { display:inline-block; width:9px; height:1.1em; vertical-align:-3px; background:#ffd60a; margin-left:3px; animation:blink 1s steps(1) infinite; }
+  #intro .cmd { font:15px var(--mono); color:var(--txt); min-height:1.6em; }
+  #intro .cmd b { color:var(--acc); font-weight:400; }
+  #intro .cmd i { display:inline-block; width:9px; height:1.1em; vertical-align:-3px; background:var(--acc); margin-left:3px; animation:blink 1s steps(1) infinite; }
   .intro-out header > div > *, .intro-out .term { animation:rise .7s cubic-bezier(.2,.7,.2,1) both; }
   .intro-out header > div > :nth-child(2) { animation-delay:.08s; } .intro-out header > div > :nth-child(3) { animation-delay:.16s; }
   .intro-out header > div > :nth-child(n+4) { animation-delay:.24s; } .intro-out .term { animation-delay:.3s; }
