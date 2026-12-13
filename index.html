@@ -138,11 +138,23 @@
   .hacker main { animation:glitch .5s steps(2) 2; }
   @keyframes glitch { 50% { transform:translateX(3px) skewX(-2deg); } }
 
+  /* Dépôts GitHub chargés en direct */
+  .gh { display:grid; gap:16px; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); }
+  .gh a { display:flex; flex-direction:column; gap:8px; padding:18px 20px; background:var(--card); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow); text-decoration:none; transition:transform .25s, box-shadow .25s; }
+  .gh a:hover, .gh a:focus-visible { transform:translateY(-3px); box-shadow:var(--shadow-up); }
+  .gh b { font:700 16px var(--mono); color:var(--txt); overflow-wrap:anywhere; }
+  .gh p { color:var(--mut); font-size:15px; flex:1; }
+  .gh small { display:flex; gap:14px; align-items:center; font:12px var(--mono); color:var(--mut); }
+  .gh small i { width:10px; height:10px; border-radius:50%; display:inline-block; margin-right:6px; vertical-align:-1px; }
+  .gh-all { display:inline-block; margin-top:18px; font:500 14px var(--mono); color:var(--acc); text-decoration:none; }
+  .gh-all:hover { text-decoration:underline; }
+
   /* Apparition au défilement (classe ajoutée par le script, donc tout reste visible sans JavaScript) */
   .reveal { opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
   .reveal.in { opacity:1; transform:none; }
   @media (prefers-reduced-motion:reduce) { .reveal { opacity:1; transform:none; transition:none; } html { scroll-behavior:auto; } }
   @media (max-width:700px) { nav .links a:not(:last-of-type) { display:none; } }
+  @media (max-width:420px) { nav .links, nav .wrap > a { white-space:nowrap; } nav .links a { margin-left:12px; } .lang { margin-left:6px; } .amb { margin-left:12px; } }
   /* Boutons thème et langue : deux pastilles rondes identiques */
   .lang { width:38px; height:38px; margin-left:10px; padding:0; display:inline-grid; place-items:center; vertical-align:middle; border-radius:50%; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow); color:var(--acc); cursor:pointer; transition:transform .2s; }
   .lang:hover, .lang[aria-expanded="true"] { transform:translateY(-1px); }
@@ -187,6 +199,8 @@
   .t-out a:hover { border-bottom-style:solid; }
   .t-out .t-cmd { color:#ffd60a; display:inline-block; min-width:110px; }
   .t-out .t-opt { min-width:28px; }
+  .t-snake { font:inherit; line-height:1.15; letter-spacing:.18em; margin:6px 0; white-space:pre; overflow-x:auto; }
+  .t-snake b { font-weight:700; } .s-head { color:#3ddcff; } .s-body { color:#2bd96b; } .s-food { color:#ff7a8a; }
   .t-out > div { margin-top:2px; } .t-out > .t-echo { margin-top:10px; }
   .t-in { display:flex; gap:8px; margin-top:10px; }
   .t-in input { flex:1; min-width:0; background:none; border:0; outline:none; font:inherit; color:#fff; caret-color:#ffd60a; padding:0; }
@@ -275,7 +289,11 @@
   footer { padding:40px 0; color:var(--mut); font-size:14px; border-top:1px solid var(--line); }
 
   /* Mode sombre : on redéfinit les variables, plus les quelques couleurs écrites en dur */
-  .theme { margin-left:22px; }
+  .theme { margin-left:10px; } .amb { margin-left:22px; }
+  .amb svg { fill:var(--acc); stroke:none; }
+  .amb[aria-pressed="true"] { background:var(--acc); } .amb[aria-pressed="true"] svg { fill:#fff; }
+  #season { position:fixed; inset:0; width:100%; height:100%; z-index:7; pointer-events:none; }
+  @media (prefers-reduced-motion:reduce) { .amb, #season { display:none; } }
   .theme svg { fill:var(--acc); stroke:none; }
   .theme .sun, [data-theme="dark"] .theme .moon { display:none; } [data-theme="dark"] .theme .sun { display:inline; }
   [data-theme="dark"] { color-scheme:dark; --bg:radial-gradient(1200px 600px at 15% -10%, #241d31 0%, transparent 60%), radial-gradient(900px 500px at 100% 40%, #1c1726 0%, transparent 70%), #13101a;
@@ -310,11 +328,12 @@
 <div id="intro" aria-hidden="true"><div class="box"><div class="badge">la/</div><div class="cmd"><b>lacin@esaip:~$</b> <span id="intro-txt"></span><i></i></div></div></div>
 <nav aria-label="Navigation principale"><div class="wrap">
   <a class="logo" href="#accueil"><span>la/</span><span>Lacin Ada</span></a>
-  <div class="links"><a href="#projets" data-en="Projects">Projets</a><a href="#competences" data-en="Skills">Compétences</a><a href="#cours" data-en="Courses">Cours</a><a href="#parcours" data-en="Background">Parcours</a><a href="#cv" data-en="My CV">Mon CV</a><a href="#contact">Contact</a><button class="lang theme" id="theme" type="button"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M11 1h2v4h-2zM11 19h2v4h-2zM1 11h4v2H1zM19 11h4v2h-4zM4.2 5.6l1.4-1.4 2.8 2.8-1.4 1.4zM15.6 17l1.4-1.4 2.8 2.8-1.4 1.4zM4.2 18.4l2.8-2.8 1.4 1.4-2.8 2.8zM15.6 7l2.8-2.8 1.4 1.4L17 8.4z"/></svg></button><span class="lang-wrap"><button class="lang" id="lang" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"/></svg></button>
+  <div class="links"><a href="#projets" data-en="Projects">Projets</a><a href="#competences" data-en="Skills">Compétences</a><a href="#cours" data-en="Courses">Cours</a><a href="#parcours" data-en="Background">Parcours</a><a href="#cv" data-en="My CV">Mon CV</a><a href="#contact">Contact</a><button class="lang amb" id="amb" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></button><button class="lang theme" id="theme" type="button"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M11 1h2v4h-2zM11 19h2v4h-2zM1 11h4v2H1zM19 11h4v2h-4zM4.2 5.6l1.4-1.4 2.8 2.8-1.4 1.4zM15.6 17l1.4-1.4 2.8 2.8-1.4 1.4zM4.2 18.4l2.8-2.8 1.4 1.4-2.8 2.8zM15.6 7l2.8-2.8 1.4 1.4L17 8.4z"/></svg></button><span class="lang-wrap"><button class="lang" id="lang" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"/></svg></button>
     <ul class="lang-menu" id="lang-menu" role="menu" hidden><li role="none"><button role="menuitemradio" type="button" data-l="fr"><b>FR</b>Français</button></li><li role="none"><button role="menuitemradio" type="button" data-l="en"><b>EN</b>English</button></li></ul></span></div>
 </div><div class="progress" aria-hidden="true"></div></nav>
 <canvas id="net" aria-hidden="true"></canvas>
 <canvas id="matrix" aria-hidden="true"></canvas>
+<canvas id="season" aria-hidden="true"></canvas>
 <a class="dispo" id="dispo" href="#contact"><i aria-hidden="true"></i><span data-en="Open to an internship · &lt;b&gt;Contact me&lt;/b&gt;">Disponible pour un stage · <b>Me contacter</b></span></a>
 
 <main class="wrap">
@@ -414,6 +433,13 @@
         </div>
       </article>
     </div>
+  </section>
+
+  <section id="github">
+    <div class="mono" data-en="Open source">Code source</div>
+    <h2 data-en="Latest on GitHub">Mes derniers dépôts GitHub</h2>
+    <div class="gh" id="gh"></div>
+    <a class="gh-all" href="https://github.com/naatix13" target="_blank" rel="noopener" data-en="See everything on GitHub →">Tout voir sur GitHub →</a>
   </section>
 
   <section id="competences">
@@ -773,6 +799,68 @@
     } catch { box.remove(); }
   })();
 
+  // Dépôts GitHub en direct (API publique, gardés en mémoire pour la visite) ; si l'API ne répond pas, seul le lien reste.
+  const GH_COLORS = { JavaScript: '#f1e05a', HTML: '#e34c26', CSS: '#663399', Java: '#b07219', Python: '#3572a5', C: '#555555' };
+  let ghRepos = null;
+  const renderGh = () => {
+    const box = document.getElementById('gh'), en = document.documentElement.lang === 'en';
+    if (!ghRepos) return;
+    const rtf = new Intl.RelativeTimeFormat(en ? 'en' : 'fr', { numeric: 'auto' });
+    const ago = d => { const days = Math.round((new Date(d) - Date.now()) / 864e5); return Math.abs(days) < 30 ? rtf.format(days, 'day') : rtf.format(Math.round(days / 30), 'month'); };
+    const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+    box.innerHTML = ghRepos.map(r => `<a href="${esc(r.html_url)}" target="_blank" rel="noopener"><b>${esc(r.name)}</b><p>${esc(r.description || (en ? 'No description.' : 'Pas de description.'))}</p>
+      <small>${r.language ? `<span><i style="background:${GH_COLORS[r.language] || '#8b949e'}"></i>${esc(r.language)}</span>` : ''}<span>${en ? 'updated' : 'mis à jour'} ${ago(r.pushed_at)}</span></small></a>`).join('');
+  };
+  (async () => {
+    try {
+      ghRepos = JSON.parse(sessionStorage.getItem('gh') || 'null');
+      if (!ghRepos) {
+        const r = await fetch('https://api.github.com/users/naatix13/repos?sort=pushed&per_page=6');
+        if (!r.ok) throw 0;
+        ghRepos = (await r.json()).filter(x => !x.fork).map(({ name, description, language, pushed_at, html_url }) => ({ name, description, language, pushed_at, html_url }));
+        sessionStorage.setItem('gh', JSON.stringify(ghRepos));
+      }
+      renderGh();
+    } catch { document.getElementById('gh').remove(); }
+  })();
+  document.addEventListener('langchange', renderGh);
+
+  // Ambiance de saison (neige, pétales, lucioles ou feuilles selon le mois) : désactivée par défaut, le choix est mémorisé.
+  (() => {
+    const btn = document.getElementById('amb'), cv = document.getElementById('season'), ctx = cv.getContext('2d');
+    const m = new Date().getMonth(), S = [11, 0, 1].includes(m) ? 'winter' : m < 5 ? 'spring' : m < 8 ? 'summer' : 'autumn';
+    const NAME = { winter: ['neige', 'snow'], spring: ['pétales', 'petals'], summer: ['lucioles', 'fireflies'], autumn: ['feuilles', 'leaves'] }[S];
+    const COLORS = { spring: ['#ff9ec4', '#ffc4dc', '#ff7fae'], autumn: ['#e0722b', '#c2452d', '#d9a033'] };
+    let parts = [], raf = 0;
+    const label = () => { const en = document.documentElement.lang === 'en'; btn.setAttribute('aria-label', (en ? 'Seasonal effect: ' : 'Ambiance de saison : ') + NAME[en ? 1 : 0]); btn.title = btn.getAttribute('aria-label'); };
+    const make = top => ({ x: Math.random() * cv.width, y: top ? -10 : Math.random() * cv.height, r: Math.random() * 2 + 1.5, v: Math.random() * .7 + .4, a: Math.random() * 6.3, s: Math.random() * .03 + .01, c: COLORS[S] && COLORS[S][Math.floor(Math.random() * 3)] });
+    const frame = () => {
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      const dark = document.documentElement.dataset.theme === 'dark';
+      for (const p of parts) {
+        p.a += p.s;
+        if (S === 'summer') { p.y -= p.v * .3; p.x += Math.sin(p.a) * .4; } else { p.y += p.v; p.x += Math.sin(p.a) * .6; }
+        if (p.y > cv.height + 10 || p.y < -10) Object.assign(p, make(S !== 'summer'), S === 'summer' ? { y: cv.height + 5 } : {});
+        ctx.save(); ctx.translate(p.x, p.y);
+        if (S === 'winter') { ctx.fillStyle = dark ? 'rgba(255,255,255,.85)' : 'rgba(120,140,175,.6)'; ctx.beginPath(); ctx.arc(0, 0, p.r, 0, 7); ctx.fill(); }
+        else if (S === 'summer') { ctx.fillStyle = `rgba(255,214,10,${.35 + Math.abs(Math.sin(p.a * 3)) * .6})`; ctx.shadowColor = '#ffd60a'; ctx.shadowBlur = 8; ctx.beginPath(); ctx.arc(0, 0, p.r * .8, 0, 7); ctx.fill(); }
+        else { ctx.rotate(p.a); ctx.fillStyle = p.c; ctx.globalAlpha = .8; ctx.beginPath(); ctx.ellipse(0, 0, p.r * 1.3, p.r * 2.6, 0, 0, 7); ctx.fill(); }
+        ctx.restore();
+      }
+      raf = requestAnimationFrame(frame);
+    };
+    const set = on => {
+      btn.setAttribute('aria-pressed', on);
+      cancelAnimationFrame(raf); ctx.clearRect(0, 0, cv.width, cv.height);
+      if (on) { cv.width = innerWidth; cv.height = innerHeight; parts = Array.from({ length: innerWidth < 600 ? 28 : 55 }, () => make()); frame(); }
+      try { on ? localStorage.setItem('ambiance', '1') : localStorage.removeItem('ambiance'); } catch {}
+    };
+    btn.addEventListener('click', () => set(btn.getAttribute('aria-pressed') !== 'true'));
+    addEventListener('resize', () => { if (btn.getAttribute('aria-pressed') === 'true') { cv.width = innerWidth; cv.height = innerHeight; } });
+    document.addEventListener('langchange', label); label();
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && localStorage.getItem('ambiance') === '1') set(true);
+  })();
+
   // Apparition au défilement, en léger décalé dans chaque groupe de cartes
   const items = document.querySelectorAll('section .mono, section h2, .card, .skill, .tl li, .gm, #cv p, #contact p, .bigmail');
   items.forEach(el => {
@@ -821,7 +909,7 @@
         [T('cours', 'courses'), T('mes cours', 'my courses')], ['contact', T('me contacter', 'contact me')],
         ['cv', T('télécharger mon CV', 'download my CV')], ['ls', T('lister le contenu', 'list contents')],
         ['ping', T('tester la connexion', 'test the connection')], ['en / fr', T('changer de langue', 'switch language')],
-        ['hack', T('mode hacker', 'hacker mode')], ['clear', T("effacer l'écran", 'clear the screen')], ['sudo', T('essaie pour voir', 'try it')],
+        ['snake', T('jouer au Snake', 'play Snake')], ['hack', T('mode hacker', 'hacker mode')], ['clear', T("effacer l'écran", 'clear the screen')], ['sudo', T('essaie pour voir', 'try it')],
       ].map(([c, d]) => `<span class="t-cmd">${c}</span>${d}`),
       whoami: () => [T("Lacin Ada — élève ingénieur en 3<sup>e</sup> année à l'ESAIP (Informatique &amp; Réseaux).", 'Lacin Ada — third-year engineering student at ESAIP (Computer Science &amp; Networks).'),
         T('Basé à Marignane. Parle français, turc, anglais (C1) et allemand (B1).', 'Based in Marignane, France. Speaks French, Turkish, English (C1) and German (B1).')],
@@ -892,11 +980,63 @@
         root.classList.remove('hacker'); root.dataset.theme = root.dataset.before; themeLabel();
       }, 8000);
     };
+    // Snake jouable dans le terminal : flèches (ou glisser du doigt) pour diriger, Échap pour quitter.
+    const SW = 22, SH = 11;
+    let game = null;
+    const best = () => +(localStorage.getItem('snake') || 0);
+    const draw = () => {
+      const g = game, rows = [];
+      for (let y = 0; y < SH; y++) {
+        let r = '';
+        for (let x = 0; x < SW; x++) {
+          const k = g.snake.findIndex(([a, b]) => a === x && b === y);
+          r += k === 0 ? '<b class="s-head">@</b>' : k > 0 ? '<b class="s-body">o</b>' : g.food[0] === x && g.food[1] === y ? '<b class="s-food">*</b>' : '<span class="t-dim">·</span>';
+        }
+        rows.push(r);
+      }
+      g.el.innerHTML = `<div class="t-dim">Score ${g.score} · ${T('record', 'best')} ${Math.max(best(), g.score)} · ${T('Échap pour quitter', 'Esc to quit')}</div>` + rows.join('\n');
+    };
+    const food = () => { let f; do f = [Math.floor(Math.random() * SW), Math.floor(Math.random() * SH)]; while (game.snake.some(([a, b]) => a === f[0] && b === f[1])); return f; };
+    const stopSnake = msg => {
+      if (!game) return;
+      clearInterval(game.timer);
+      if (game.score > best()) try { localStorage.setItem('snake', game.score); } catch {}
+      if (msg) line(msg(game.score));
+      game = null; body.scrollTop = body.scrollHeight;
+    };
+    const step = () => {
+      const g = game; g.dir = g.next;
+      const [hx, hy] = g.snake[0], head = [hx + g.dir[0], hy + g.dir[1]];
+      if (head[0] < 0 || head[1] < 0 || head[0] >= SW || head[1] >= SH || g.snake.some(([a, b]) => a === head[0] && b === head[1]))
+        return stopSnake(sc => `<span class="t-err">Game over</span> — score <b>${sc}</b> (${T('record', 'best')} ${Math.max(best(), sc)}). ${T('Tape', 'Type')} <b>snake</b> ${T('pour rejouer', 'to play again')}.`);
+      g.snake.unshift(head);
+      if (head[0] === g.food[0] && head[1] === g.food[1]) { g.score++; g.food = food(); } else g.snake.pop();
+      draw();
+    };
+    CMDS.snake = replay => {
+      if (replay) return [`<span class="t-dim">${T('Partie de Snake interrompue.', 'Snake game interrupted.')}</span>`];
+      stopSnake();
+      const el = document.createElement('pre'); el.className = 't-snake'; out.append(el);
+      game = { el, snake: [[6, 5], [5, 5], [4, 5]], dir: [1, 0], next: [1, 0], score: 0, timer: 0 };
+      game.food = food(); draw(); game.timer = setInterval(step, 140);
+      return [];
+    };
+    const DIRS = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] };
+    const turn = d => { if (game && d && (d[0] !== -game.dir[0] || d[1] !== -game.dir[1])) game.next = d; };
+    let touch = null;
+    body.addEventListener('touchstart', e => { if (game) touch = [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true });
+    body.addEventListener('touchend', e => {
+      if (!game || !touch) return;
+      const dx = e.changedTouches[0].clientX - touch[0], dy = e.changedTouches[0].clientY - touch[1]; touch = null;
+      if (Math.max(Math.abs(dx), Math.abs(dy)) > 20) turn(Math.abs(dx) > Math.abs(dy) ? [Math.sign(dx), 0] : [0, Math.sign(dy)]);
+    });
+    document.addEventListener('langchange', () => stopSnake());
     const hist = []; let h = 0;
     document.getElementById('t-in').addEventListener('submit', e => {
       e.preventDefault();
       const raw = input.value.trim(); input.value = '';
       if (!raw) return;
+      stopSnake(() => `<span class="t-dim">${T('Partie terminée.', 'Game over.')}</span>`);
       hist.push(raw); h = hist.length;
       exec(raw);
     });
@@ -914,6 +1054,10 @@
     };
     document.addEventListener('langchange', () => { out.innerHTML = ''; quiz = null; shown.forEach(r => exec(r, true)); });
     input.addEventListener('keydown', e => {
+      if (game) {
+        if (DIRS[e.key]) { turn(DIRS[e.key]); e.preventDefault(); return; }
+        if (e.key === 'Escape') { stopSnake(sc => `<span class="t-dim">${T('Partie quittée', 'Game quit')} — score ${sc}.</span>`); return; }
+      }
       if (e.key === 'ArrowUp' && h > 0) { input.value = hist[--h]; e.preventDefault(); }
       if (e.key === 'ArrowDown') { h = Math.min(h + 1, hist.length); input.value = hist[h] || ''; e.preventDefault(); }
     });
