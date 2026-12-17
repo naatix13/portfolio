@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lacin Ada — Lettre de motivation · net+</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8e3d8;--paper:#f6f3ec;--txt:#14120e;--mut:#5c574d;--acc:#e4361b;--line:#1a1814;
+  --head:"Instrument Serif",Georgia,serif;--body:"Schibsted Grotesk",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--txt);font:15px/1.62 var(--body);padding:48px 16px 72px}
+.sheet{max-width:820px;margin:auto;background:var(--paper);border:1.5px solid var(--line);box-shadow:10px 10px 0 var(--txt);
+  padding:56px 64px 52px;animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.top{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;border-bottom:1.5px solid var(--line);padding-bottom:22px}
+.name{font:400 44px/.9 var(--head);letter-spacing:-.02em}
+.name em{color:var(--acc)}
+.who{font:500 11px/1.7 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--mut);text-align:right}
+.who .me{color:var(--txt);font-weight:500}
+.who a{color:inherit;text-decoration:none}
+.who a:hover{color:var(--acc)}
+.route{display:block;width:100%;height:46px;margin:14px 0 0}
+.places{display:flex;justify-content:space-between;font:500 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.route path{fill:none;stroke:var(--txt);stroke-width:1.2;stroke-dasharray:3 5;opacity:.45}
+.route .draw{stroke:var(--acc);stroke-dasharray:800;stroke-dashoffset:800;opacity:1;stroke-width:1.6;animation:draw 1.6s .5s ease-out forwards}
+.route circle{fill:var(--paper);stroke:var(--txt);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.route .end{fill:var(--acc);stroke:var(--acc);animation:ping 2.4s 2.1s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.meta{display:flex;justify-content:space-between;gap:24px;margin:18px 0 26px;font-size:14px}
+.meta address{font-style:normal}
+.obj{font:500 11px/1.6 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--acc);margin-bottom:6px}
+h1{font:400 34px/1.08 var(--head);letter-spacing:-.01em;margin-bottom:16px}
+h1 em{color:var(--acc)}
+.teams{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 24px}
+.team{font:500 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;padding:8px 11px;border:1.5px solid var(--line)}
+.team b{font-weight:500;margin-left:6px;opacity:.7}
+.team.on{background:var(--txt);color:var(--paper);box-shadow:4px 4px 0 var(--acc)}
+.team.off{border-style:dashed;color:var(--mut);border-color:var(--mut)}
+p{margin-bottom:13px;text-wrap:pretty}
+p strong{font-weight:700}
+.k{font:500 10.5px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--acc);margin-right:6px}
+.give{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--line);margin:6px 0 18px}
+.give>div{padding:14px 18px}
+.give>div+div{border-left:1.5px solid var(--line);background:rgba(228,54,27,.06)}
+.give h2{font:500 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--acc);margin-bottom:8px}
+.give ul{padding-left:0;list-style:none}
+.give li{position:relative;padding-left:16px;margin-bottom:6px;font-size:14px;line-height:1.5}
+.give li::before{content:"→";position:absolute;left:0;color:var(--acc)}
+.sign{margin-top:26px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.sig{font:italic 400 40px/1 var(--head);position:relative;display:inline-block;padding-bottom:6px}
+.sig::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--acc);transform:scaleX(0);transform-origin:left;animation:line .8s 1.9s ease-out forwards}
+.links{font:500 11px/1.8 var(--mono);text-transform:uppercase;letter-spacing:.08em;text-align:right}
+.links a{color:var(--txt);text-decoration:none;border-bottom:1.5px solid var(--acc)}
+.links a:hover{color:var(--acc)}
+.r{animation:up .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.25s + var(--i)*90ms)}
+.bar{max-width:820px;margin:0 auto 14px;display:flex;justify-content:flex-end;gap:12px}
+.bar button{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.08em;background:var(--txt);color:var(--paper);border:0;padding:10px 14px;cursor:pointer;box-shadow:4px 4px 0 var(--acc);transition:transform .15s,box-shadow .15s}
+.bar button:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--acc)}
+.bar button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes up{from{opacity:0;transform:translateY(8px)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes line{to{transform:scaleX(1)}}
+@keyframes ping{0%{transform:scale(1)}30%{transform:scale(1.5)}60%,100%{transform:scale(1)}}
+@media (max-width:640px){
+  body{padding:20px 10px 40px}
+  .sheet{padding:30px 22px;box-shadow:6px 6px 0 var(--txt)}
+  .top,.meta,.sign{flex-direction:column;align-items:flex-start}
+  .give{grid-template-columns:1fr}.give>div+div{border-left:0;border-top:1.5px solid var(--line)}
+  .who,.links{text-align:left}
+  .name{font-size:36px}
+  h1{font-size:28px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}.route .draw{stroke-dashoffset:0}.sig::after{transform:none}}
+@page{size:A4;margin:0}
+@media print{
+  body{background:none;padding:0;font-size:12.6px;line-height:1.5}
+  .bar{display:none}
+  .sheet{max-width:none;width:210mm;min-height:297mm;border:0;box-shadow:none;padding:16mm 18mm 14mm}
+  *,*::before,*::after{animation:none!important}
+  .route .draw{stroke-dashoffset:0}.sig::after{transform:none}
+  .name{font-size:36px} h1{font-size:28px} p{margin-bottom:9px}
+  .meta{margin:12px 0 18px}.teams{margin-bottom:16px}.sign{margin-top:12px}
+  .give{margin:4px 0 12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.give>div{padding:10px 14px}.give li{font-size:11.8px;margin-bottom:4px}
+  .route{height:36px;margin-top:8px}
+  .team.on{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="bar"><button type="button" id="lang" aria-label="Switch to English">EN</button><button type="button" onclick="print()" data-t="dl">Télécharger en PDF</button></div>
+
+<article class="sheet">
+  <header class="top">
+    <div class="name" data-t="name">Candidature <em>net+</em>.</div>
+    <div class="who">
+      <b class="me">Lacin Ada</b><br>
+      <span data-t="who">Élève ingénieur · ESAIP Aix-en-Provence<br>
+      Informatique &amp; Réseaux · 3<sup>e</sup> année</span><br>
+      <a href="mailto:adalcn.pro@gmail.com">adalcn.pro@gmail.com</a>
+    </div>
+  </header>
+
+  <svg class="route" viewBox="0 0 700 46" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M14 30 C 180 -6, 420 50, 686 14"/>
+    <path class="draw" d="M14 30 C 180 -6, 420 50, 686 14"/>
+    <circle cx="14" cy="30" r="5"/>
+    <circle class="end" cx="686" cy="14" r="5"/>
+  </svg>
+  <div class="places" aria-hidden="true"><span>Marignane, FR</span><span>Sierre, CH</span></div>
+
+  <div class="meta r" style="--i:0">
+    <address><strong>netplus.ch SA</strong><br><span data-t="hr">Ressources humaines</span><br>Techno-pôle, 3960 Sierre<br>rh@netplus.pro</address>
+    <div data-t="date">Marignane, le 16 décembre 2026</div>
+  </div>
+
+  <div class="obj r" style="--i:1" data-t="obj">Objet · Candidature spontanée — stage de 2 mois, été 2027</div>
+  <h1 class="r" style="--i:2" data-t="h1">Rejoindre net+ pour un stage <em>Apps</em> ou <em>Telecom</em>.</h1>
+
+  <div class="teams r" style="--i:3" aria-label="Équipes visées">
+    <span class="team on">Team Apps <b data-t="c1">1er choix</b></span>
+    <span class="team">Team Telecom <b data-t="c2">2e choix</b></span>
+    <span class="team off">Team iTV</span>
+  </div>
+
+  <p class="r" style="--i:4" data-t="p4">Madame, Monsieur,</p>
+
+  <p class="r" style="--i:5" data-t="p5">Élève ingénieur en 3<sup>e</sup> année à l'ESAIP d'Aix-en-Provence, en spécialité Informatique et Réseaux, je recherche un <strong>stage de deux mois à l'étranger</strong>, à partir de mi-juin ou début juillet 2027. Je vous adresse ma candidature spontanée pour rejoindre net+, de préférence au sein du <strong>Team Apps</strong>, ou à défaut du <strong>Team Telecom</strong>.</p>
+
+  <p class="r" style="--i:6" data-t="p6"><span class="k">Apps</span>Je développe des applications en dehors des cours autant que pendant. J'ai conçu <strong>Budget Zen</strong>, une application installable (PWA) qui fonctionne hors ligne et garde les données sur le téléphone, ainsi que le site du restaurant <strong>Au P'tit Bonheur</strong>, avec réservation en ligne et un espace de gestion qui permet au gérant de modifier son contenu sans coder. Ces projets m'ont appris à partir de l'usage avant la technique : c'est ce qui compte quand des applications comme MyNet+ ou MobiZen s'adressent à des milliers d'abonnés.</p>
+
+  <p class="r" style="--i:7" data-t="p7"><span class="k">Telecom</span>Ma spécialité m'a aussi donné des bases solides en réseau et en sécurité : configuration d'équipements Cisco, administration Linux et Windows, scripts Bash, tests de sécurité. Découvrir comment un opérateur garantit au quotidien la disponibilité d'internet pour près de 220 000 usagers serait pour moi un apprentissage précieux.</p>
+
+  <div class="give r" style="--i:8">
+    <div>
+      <h2 data-t="g1">Ce que j'apporte à net+</h2>
+      <ul data-t="l1">
+        <li><strong>Un profil entre dev et réseau</strong>, utile là où Apps et Telecom se rejoignent.</li>
+        <li><strong>De l'autonomie</strong> : j'ai mené mes projets seul, du besoin du client jusqu'à la mise en ligne.</li>
+        <li><strong>Un regard neuf</strong>, de la rigueur et la capacité d'apprendre vite sur un nouvel outil.</li>
+      </ul>
+    </div>
+    <div>
+      <h2 data-t="g2">Ce que net+ m'apporterait</h2>
+      <ul data-t="l2">
+        <li><strong>Le fonctionnement d'un opérateur</strong>, avec des services utilisés par près de 220 000 usagers.</li>
+        <li><strong>Le travail en équipe sur des produits en production</strong>, avec un accompagnement technique tourné vers l'entraide.</li>
+        <li><strong>Une première expérience à l'étranger</strong>, celle que demande ma formation d'ingénieur.</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="r" style="--i:9" data-t="p9">Je serais ravi d'échanger avec vous lors d'un entretien, et vous invite à découvrir mes projets sur mon portfolio.</p>
+
+  <p class="r" style="--i:10" data-t="p10">Je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées.</p>
+
+  <footer class="sign r" style="--i:11">
+    <span class="sig">Lacin Ada</span>
+    <div class="links">
+      <a href="https://lacin-ada.netlify.app/">lacin-ada.netlify.app</a><br>
+      <a href="https://www.linkedin.com/in/adalacin13">linkedin.com/in/adalacin13</a><br>
+      <a href="https://github.com/naatix13">github.com/naatix13</a>
+    </div>
+  </footer>
+</article>
+<script>
+const EN={
+dl:'Download PDF',
+name:'Application <em>net+</em>.',
+who:'Engineering student · ESAIP Aix-en-Provence<br>\n      Computer Science &amp; Networks · 3<sup>rd</sup> year',
+hr:'Human Resources',
+date:'Marignane, 16 December 2026',
+obj:'Subject · Unsolicited application — 2-month internship, summer 2027',
+h1:'Joining net+ for an <em>Apps</em> or <em>Telecom</em> internship.',
+c1:'1st choice',c2:'2nd choice',
+p4:'Dear Sir or Madam,',
+p5:"I am a third-year engineering student at ESAIP in Aix-en-Provence, France, specialising in Computer Science and Networks, and I am looking for a <strong>two-month internship abroad</strong> starting in mid-June or early July 2027. I am writing to apply to join net+, ideally in the <strong>Apps team</strong>, or otherwise in the <strong>Telecom team</strong>.",
+p6:"<span class=\"k\">Apps</span>I build applications outside class as much as in it. I designed <strong>Budget Zen</strong>, an installable app (PWA) that works offline and keeps data on the phone, and the website of the <strong>Au P'tit Bonheur</strong> restaurant, with online booking and an admin area that lets the owner update the content without coding. These projects taught me to start from how people use a product before the technology, which matters when apps such as MyNet+ or MobiZen serve thousands of subscribers.",
+p7:"<span class=\"k\">Telecom</span>My specialisation has also given me solid foundations in networking and security: configuring Cisco equipment, administering Linux and Windows, Bash scripting and security testing. Seeing how an operator keeps internet access available every day for nearly 220,000 users would be a valuable experience for me.",
+g1:'What I bring to net+',g2:'What net+ would bring me',
+l1:"<li><strong>A profile between development and networking</strong>, useful where Apps and Telecom meet.</li><li><strong>Autonomy</strong>: I have led my projects on my own, from the client's needs to going live.</li><li><strong>A fresh perspective</strong>, rigour and the ability to pick up new tools quickly.</li>",
+l2:'<li><strong>How an operator works</strong>, with services used by nearly 220,000 users.</li><li><strong>Teamwork on products in production</strong>, with technical mentoring built on mutual support.</li><li><strong>A first experience abroad</strong>, as required by my engineering programme.</li>',
+p9:'I would be glad to discuss my application with you in an interview, and I invite you to explore my projects on my portfolio.',
+p10:'Yours faithfully,'
+};
+const els=document.querySelectorAll('[data-t]'),btn=document.getElementById('lang');
+els.forEach(e=>e.dataset.fr=e.innerHTML);
+console.assert(els.length===Object.keys(EN).length,'EN keys mismatch');
+function setLang(l){
+  els.forEach(e=>e.innerHTML=l==='en'?EN[e.dataset.t]:e.dataset.fr);
+  document.documentElement.lang=l;
+  document.title=l==='en'?'Lacin Ada — Cover letter · net+':'Lacin Ada — Lettre de motivation · net+';
+  document.querySelector('.teams').setAttribute('aria-label',l==='en'?'Target teams':'Équipes visées');
+  btn.textContent=l==='en'?'FR':'EN';
+  btn.setAttribute('aria-label',l==='en'?'Passer en français':'Switch to English');
+  const u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u);
+}
+btn.onclick=()=>setLang(document.documentElement.lang==='en'?'fr':'en');
+if(new URLSearchParams(location.search).get('lang')==='en')setLang('en');
+</script>
+</body>
+</html>
